@@ -1357,7 +1357,7 @@ document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').h
 <button type="button" class="bgm-ask" id="bgmAsk" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>화면을 아무 데나 누르면 BGM 소리가 나요</span></button>
 <script>
 /* ===== BGM (YouTube) ===== */
-(()=>{const $=s=>document.querySelector(s),VID='wRmXuN53ggw',T=[{"n": "FINAL FANTASY XIV BGM", "s": 0}],box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
+(()=>{const $=s=>document.querySelector(s),VID='wRmXuN53ggw',T=[{"n": "A Scion’s Journey", "s": 0}, {"n": "The Light’s Burden, Old Sharlayan Theme", "s": 149}, {"n": "Baldesion Annex", "s": 405}, {"n": "Radz-at-Han", "s": 519}, {"n": "Labyrinthos Night Theme", "s": 719}, {"n": "Heartbloom", "s": 913}, {"n": "Garlemald Anthem", "s": 1042}, {"n": "Garlemald Night Theme", "s": 1148}, {"n": "Mare Lamentorum", "s": 1349}, {"n": "Loporrits Bestways Burrow", "s": 1509}, {"n": "Elpis Day Theme", "s": 1600}, {"n": "Elpis Night Theme", "s": 1769}, {"n": "Hopeful Dynamis", "s": 1988}, {"n": "Song of Oblivion", "s": 2117}, {"n": "Ultima Thule, Close in the Distance", "s": 2227}, {"n": "At World’s End", "s": 2430}, {"n": "Coming Home", "s": 2590}],box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
  const f=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
  let P=null,ready=false,cur=Math.floor(Math.random()*T.length),sh=true,lp=true,played=false,seen=true,state=-1,jump=0,vol=.5,dur=0;
  try{const v=parseFloat(localStorage.getItem('ff14-bgm-v'));if(v>=0&&v<=1)vol=v}catch(e){}$('#bgmV').value=vol;
@@ -1407,7 +1407,7 @@ document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').h
  function unmute(){if(!ready)return;P.unMute();P.setVolume(Math.round(vol*100));muted=false;ask.hidden=true}
  function kick(e){off();ask.hidden=true;if(!ready){pend=true;return}if(muted){unmute();if(!isOn())P.playVideo();played=true;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP'))skipPP=true;return}if(played)return;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv,#bgmYT'))return;played=true;P.playVideo()}
  evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}));
- function onReady(){ready=true;try{const d=P.getVideoData&&P.getVideoData();if(d&&d.title){T[0].n=d.title;const nm=L.querySelector('.pnm');if(nm)nm.textContent=d.title}}catch(_){}P.setVolume(Math.round(vol*100));dur=P.getDuration()||0;prog();ui();
+ function onReady(){ready=true;P.setVolume(Math.round(vol*100));dur=P.getDuration()||0;prog();ui();
   if(pend){played=true;P.playVideo();return}
   P.playVideo();setTimeout(()=>{if(played&&!muted)return;if(isOn()){played=true;off();mm();return}
    muted=true;P.mute();P.playVideo();ask.hidden=false;setTimeout(()=>{if(isOn())played=true;mm()},1200)},1500)}
