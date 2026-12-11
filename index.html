@@ -741,6 +741,8 @@ fieldset.ft-off{display:none}
 .rng-n{width:100%;min-height:0!important;height:32px;padding:3px 6px;text-align:right;border:1px solid var(--gl);border-radius:2px;background:rgba(0,0,0,.35);color:var(--gg2);font:14px 'Cormorant Garamond','Noto Serif KR',serif;-moz-appearance:textfield}
 .rng-n::-webkit-outer-spin-button,.rng-n::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .rng-n:focus{outline:none;border-color:var(--gg);box-shadow:0 0 10px rgba(200,205,212,.18)}
+.stk-ang{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:20;padding:4px 10px;border-radius:2px;background:rgba(10,11,12,.85);color:#eef0f3;font:600 12px 'Noto Sans KR',sans-serif;pointer-events:none;border:1px solid rgba(200,205,212,.4)}
+.stk-ang[hidden]{display:none}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -872,6 +874,7 @@ fieldset.ft-off{display:none}
     <div class="sub">선택한 이미지</div>
     <p class="hint" id="stNone">미리보기에서 이미지를 눌러 선택하세요.</p>
     <div id="stCtl" hidden style="display:grid;gap:10px">
+      <p class="hint">미리보기에서 오른쪽 아래 파란 손잡이를 끌면 크기·회전이 바뀌어요. <b>Shift</b>를 누른 채 끌면 15° 단위로 딱딱 맞춰 돌아가요.</p>
       <div class="f"><span>위치</span><div class="chips" id="stLay"><button type="button" data-v="0">사진 위 · 글자 뒤</button><button type="button" data-v="1">맨 앞</button></div></div>
       <label class="rng"><span>크기</span><input type="range" id="stSz" min="24" max="1400" step="1"><output></output></label>
       <label class="rng"><span>회전</span><input type="range" id="stRt" min="-180" max="180" step="1"><output></output></label>
@@ -1475,9 +1478,10 @@ stage.addEventListener('pointerdown',e=>{
 stage.addEventListener('pointermove',e=>{if(!drag)return;const d=drag,t=d.t;
   if(d.mode==='mv'){t.x=Math.round(d.ox+(e.clientX-d.sx)/d.sc);t.y=Math.round(d.oy+(e.clientY-d.sy)/d.sc)}
   else{const px=(e.clientX-d.r.left)/d.sc,py=(e.clientY-d.r.top)/d.sc,nw=Math.max(24,Math.round(d.w0*Math.hypot(px-d.cx,py-d.cy)/Math.max(1,d.d0)));
-    t.x=Math.round(d.cx-nw/2);t.y=Math.round(d.cy-nw*t.ar/2);t.w=nw;t.rot=d.rot0+(Math.atan2(py-d.cy,px-d.cx)-d.a0)*180/Math.PI}
+    t.x=Math.round(d.cx-nw/2);t.y=Math.round(d.cy-nw*t.ar/2);t.w=nw;let rt=d.rot0+(Math.atan2(py-d.cy,px-d.cx)-d.a0)*180/Math.PI;rt=((rt+180)%360+360)%360-180;if(e.shiftKey)rt=Math.round(rt/15)*15;t.rot=rt;stkAng(t,e.shiftKey)}
   stkApply(t);stkSync()});
-const endDrag=()=>{drag=null};stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+function stkAng(t,sn){let b=stage.querySelector('.stk-ang');if(!b){b=document.createElement('b');b.className='stk-ang';stage.appendChild(b)}b.textContent=Math.round(t.rot)+'°'+(sn?' · 15° 단위':'');b.hidden=false}
+const endDrag=()=>{drag=null;const b=stage.querySelector('.stk-ang');if(b)b.hidden=true};stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
 /* 폼 컨트롤 */
 $('#stSz').addEventListener('input',e=>{const t=stkGet(stkSel);if(!t)return;const cx=t.x+t.w/2,cy=t.y+t.w*t.ar/2;t.w=+e.target.value;t.x=Math.round(cx-t.w/2);t.y=Math.round(cy-t.w*t.ar/2);stkApply(t);stkSync()});
 $('#stRt').addEventListener('input',e=>{const t=stkGet(stkSel);if(!t)return;t.rot=+e.target.value;stkApply(t);stkSync()});
