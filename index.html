@@ -711,6 +711,8 @@ fieldset.ft-off{display:none}
 .card.tf-black :is(.hd .H,.ttl2,.nice,.lbl,.cx-top span,.cl-badges>b,.cy-lb,.cwb>span,.cwb .tabs span,.cx-g b,.cx-n>b,.md-gh span,.md-bt-l em,.md-meta .row>*){font-family:'Black Han Sans','Noto Sans KR',sans-serif!important;font-weight:400!important}
 .card.tf-orbit :is(.hd .H,.ttl2,.nice,.lbl,.cx-top span,.cl-badges>b,.cy-lb,.cwb>span,.cwb .tabs span,.cx-g b,.cx-n>b,.md-gh span,.md-bt-l em,.md-meta .row>*){font-family:'Orbitron','Orbit','Noto Sans KR',sans-serif!important}
 .card.tf-mono :is(.hd .H,.ttl2,.nice,.lbl,.cx-top span,.cl-badges>b,.cy-lb,.cwb>span,.cwb .tabs span,.cx-g b,.cx-n>b,.md-gh span,.md-bt-l em,.md-meta .row>*){font-family:'Space Mono','Noto Sans KR',monospace!important}
+.tk-wol .nice{font-size:24px}
+.tk-bot .ab{pointer-events:auto}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -1097,15 +1099,16 @@ function renderPor(){
   return `<div class="tk" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px"><div class="noise"></div></div>${winHTML(L,T+138,W,550)}<!--STK-->
   ${[[L,T],[L+W,T],[L,T+H],[L+W,T+H]].map(([x,y])=>`<i class="hole" style="left:${x}px;top:${y}px"></i>`).join('')}
   ${gothicFrame(L,T,W,H,112,24)}${[[L,T],[L+W,T],[L,T+H],[L+W,T+H]].map(([x,y])=>`<i class="hole" style="left:${x}px;top:${y}px"></i>`).join('')}
-  ${[pf1,pf2].map(y=>`<i class="hole" style="left:${L}px;top:${y}px"></i><i class="hole" style="left:${L+W}px;top:${y}px"></i>${perfGap(L+40,L+W-40,y,y===pf1?300:96)}`).join('')}
-  ${perfOrn('hd1',L+W/2,pf1,340)}${perfOrn('dm1',L+W/2,pf2,120)}
+  ${[pf1].map(y=>`<i class="hole" style="left:${L}px;top:${y}px"></i><i class="hole" style="left:${L+W}px;top:${y}px"></i>${perfGap(L+40,L+W-40,y,300)}`).join('')}
+  ${perfOrn('hd1',L+W/2,pf1,340)}
   <div class="ab" style="left:${L+74}px;top:${T+64}px;width:${W-148}px"><div class="hd"><span class="H">FINAL FANTASY XIV</span><span class="M">${tno()}</span></div><div class="sub-hd M"><span>${esc(S.nick)}</span><span>·</span><span>${esc(S.srv)}</span><span>${esc(S.race)}</span><span>·</span><span>${esc(S.dc==='한국 서버'?'KOREA':S.dc.toUpperCase())}</span></div></div>
   <div class="ab nm" style="left:${L+P}px;top:${T+512}px;height:148px;width:${W-P*2}px" data-nw="${W-P*2}">${nameHTML()}</div>
-  <div class="ab" style="left:${L+P}px;top:${pf1+34}px;width:500px;display:grid;gap:16px">${rows()}${styleHTML()}${aboutHTML()}</div>
-  <div class="ab" style="left:${L+W-P-290}px;top:${pf1+30}px;width:290px;display:grid;gap:16px">${jobHTML(290,210,S.theme==='black'?'silver':'black')}${timeHTML()}</div>
+  <div class="ab tk-info" style="left:${L+P}px;top:${pf1+34}px;width:500px;display:grid;gap:16px">${rows()}${styleHTML()}${aboutHTML()}</div>
+  <div class="ab tk-info" style="left:${L+W-P-290}px;top:${pf1+30}px;width:290px;display:grid;gap:16px">${jobHTML(290,210,S.theme==='black'?'silver':'black')}${timeHTML()}</div>
+  <div class="tk-bot" data-pf="${pf2}" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><i class="hole" style="left:${L}px;top:${pf2}px"></i><i class="hole" style="left:${L+W}px;top:${pf2}px"></i>${perfGap(L+40,L+W-40,pf2,96)}${perfOrn('dm1',L+W/2,pf2,120)}
   <div class="ab" style="left:${L+64}px;top:${pf2+22}px;width:${W-128-290-28}px"><p class="bio">${escBio()}</p></div>
-  <div class="ab" style="left:${L+W-64-290}px;top:${pf2+16}px;width:290px;text-align:right"><div class="bcn"><span>${esc(S.handle)}</span><span>${tno()}</span></div><span class="cred">made by @T0KK1_OuO${S.cpr==='1'?' · © SQUARE ENIX':''}</span></div>
-  <div class="ab" style="left:${L+150}px;top:${T+H-84}px;width:${W-300}px;display:flex;align-items:center;gap:14px">${mkIn('dm16',38,'margin:0;flex:none')}<div style="flex:1">${orn(`<span class="nice">Warrior of Light</span>`)}</div>${mkIn('dm16',38,'margin:0;flex:none')}</div>`;
+  <div class="ab" style="left:${L+W-64-290}px;top:${pf2+16}px;width:290px;text-align:right"><div class="bcn"><span>${esc(S.handle)}</span><span>${tno()}</span></div><span class="cred">made by @T0KK1_OuO${S.cpr==='1'?' · © SQUARE ENIX':''}</span></div></div>
+  <div class="ab tk-wol" style="left:${L+190}px;top:${T+H-74}px;width:${W-380}px;display:flex;align-items:center;gap:12px">${mkIn('dm16',28,'margin:0;flex:none')}<div style="flex:1">${orn(`<span class="nice">Warrior of Light</span>`)}</div>${mkIn('dm16',28,'margin:0;flex:none')}</div>`;
 }
 function renderLan(){
   const lx=56,ly=52,lw=600,lh=796,rx=700,rw=844,P=38;
@@ -1353,6 +1356,7 @@ function render(){saveLater();
   else{card.className=`card ${S.ori}${S.theme==='black'?' black':''} nf-${NF.ticket} tf-${TF.ticket} bf-${BF.ticket}`;card.style.removeProperty('--acc');card.innerHTML=`<div class="noise"></div>`+(S.ori==='por'?renderPor():renderLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
   /* 디스크 안 아이콘은 디스크 색의 반대 톤 */
   card.querySelectorAll('[data-after2]').forEach(e=>{const q=e.previousElementSibling&&[...card.querySelectorAll('.md-g')].find(g=>g.style.left==='800px');if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
+  {const tb=card.querySelector('.tk-bot');if(tb){let m=0;card.querySelectorAll('.tk-info').forEach(e=>m=Math.max(m,e.offsetTop+e.offsetHeight));const d=Math.max(0,Math.min(56,m+24-(+tb.dataset.pf)));tb.style.transform=d?`translateY(${d}px)`:''}}
   card.querySelectorAll('[data-after]').forEach(e=>{let q=e.previousElementSibling;while(q&&!(q.classList.contains('md-g')&&q.style.left===e.style.left))q=q.previousElementSibling;if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
   card.querySelectorAll('[data-after3l]').forEach(e=>{const q=[...card.querySelectorAll('.md-g')].filter(g=>g.style.left==='1150px').pop();if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
   card.querySelectorAll('[data-after3]').forEach(e=>{const q=[...card.querySelectorAll('.md-g')].filter(g=>g.style.left==='740px').pop();if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
