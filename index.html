@@ -717,6 +717,26 @@ fieldset.ft-off{display:none}
 .cx-ign .T{font-size:10px;letter-spacing:.16em;opacity:.75}
 .cx-ign b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;font-weight:700}
 .cl-ign{margin:0;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 미리보기 고정 */
+@media(min-width:901px){.rcol{position:sticky;top:12px;align-self:start}}
+.bgm-wrap{max-width:1500px;margin:0 auto;padding:0 24px 40px}
+@media(min-width:901px){.bgm-wrap>.bgm{max-width:1100px;margin:0 auto}}
+@media(max-width:900px){.bgm-wrap{padding:0 16px 24px}}
+.pv-stick{display:grid;gap:10px}
+/* donate float */
+.dn{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;width:152px;border-radius:4px;padding:10px;color:#eef1f6;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),rgba(14,15,18,.6);border:1px solid var(--gl2);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 0 0 3px rgba(10,11,12,.6),inset 0 0 0 4px var(--gl),0 18px 40px -14px rgba(0,0,0,.8);transition:width .25s}
+.dn-t{all:unset;display:grid;gap:6px;cursor:pointer;text-align:center;width:100%;border-radius:4px}
+.dn-t:focus-visible{outline:2px solid var(--gg2);outline-offset:3px}
+.dn-k{white-space:pre;font:400 14px/1.35 'Noto Sans KR','Noto Sans JP',sans-serif;display:block;text-align:center}
+.dn-m{white-space:pre;font:700 13px/1.4 'Noto Serif KR','Noto Sans KR',serif;display:block;color:var(--gg2)}
+.dn-q{overflow:hidden;max-height:0;opacity:0;transition:max-height .3s,opacity .3s,margin .3s;text-align:center}
+.dn.open .dn-q{max-height:220px;opacity:1;margin-top:8px}
+.dn-q img{display:block;width:100%;height:auto;border-radius:4px;background:#fff;padding:6px;box-sizing:border-box}
+.dn-q small{display:block;margin-top:5px;font-size:10.5px;color:var(--gm);font-family:'Noto Sans KR',sans-serif}
+.dn:not(.open){width:118px}
+@media(max-width:900px){.rcol>.dn{order:3}
+ .dn,.dn:not(.open){position:static;transform:none;width:auto;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:14px;padding:14px 18px}
+ .dn .dn-t{cursor:default}.dn .dn-q,.dn:not(.open) .dn-q{max-height:none;opacity:1;margin:0}}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -745,38 +765,17 @@ fieldset.ft-off{display:none}
 
 <main class="app">
 <div class="rcol" id="rcol">
+ <div class="pv-stick" id="pvStick">
   <div class="ph-head"><b>// PREVIEW <span id="dim"></span></b>
     <div class="chips" id="oriC"><button data-v="por" class="on">세로</button><button data-v="lan">가로</button></div></div>
   <div class="stage" id="stage"></div>
   <div class="savebar"><button type="button" id="saveB">이미지로 저장하기</button><label><input type="checkbox" id="hiB" checked> 2배 크기</label><span id="saveMsg" role="status"></span></div>
   <div id="saveOv" hidden><div><p>이미지를 길게 눌러 저장해 주세요.</p><img id="saveImg" alt="저장할 이미지"><button type="button" id="saveX">닫기</button></div></div>
-<section class="bgm" id="bgm" aria-label="BGM 플레이어">
- <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/wRmXuN53ggw?si=YuYR61PQGllPxeu2" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
- <div class="bgm-in">
-  <div class="bgm-lc"><div class="bgm-deck"><img src="bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">FFXIV · BGM · FINAL FANTASY XIV ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="bgm/arm.png" alt="" width="145" height="120" loading="lazy"></div></div>
-  <div class="bgm-side">
-   <div class="bgm-now">
-    <div class="bgm-top">
-     <div class="bgm-art"><div id="bgmYT"></div></div>
-     <div class="bgm-meta">
-      <div class="bgm-t" id="bgmT">FINAL FANTASY XIV BGM</div>
-      <canvas class="bgm-eq" id="bgmEq" aria-hidden="true"></canvas>
-      <div class="bgm-ct">
-     <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6.5v11L3.5 12zM20.5 6.5v11L12.5 12z" fill="currentColor"/></svg></button>
-     <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
-     <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6.5v11l8-5.5zM3.5 6.5v11l8-5.5z" fill="currentColor"/></svg></button>
-    </div>
-      <div class="bgm-opt"><button type="button" class="s" id="bgmSh" aria-pressed="true" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="s" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bgm-lt" id="bgmLt" aria-expanded="false" aria-controls="bgmL" title="재생 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>목록</span></button></div>
-     </div>
-    </div>
-    <div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><div class="bgm-bar" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bgmF"></i></div><span class="bgm-tm r" id="bgmD">-0:00</span></div>
-    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3.5L13 5.5v13l-4.5-4H5z" fill="currentColor"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
-   </div>
-   <ol class="bgm-pl" id="bgmL" hidden></ol>
-  </div>
  </div>
- 
-</section>
+
+<aside class="dn" id="dn" aria-label="후원"><button type="button" class="dn-t" id="dnT" aria-expanded="false" aria-controls="dnQ"><span class="dn-k">.   ⪩ ⪨
+૮ • ﻌ •  ྀིა  )࿔</span><span class="dn-m">개발자에게
+커피사주기</span></button><div class="dn-q" id="dnQ"><a id="dnLink" href="https://qr.kakaopay.com/281006011000000023366974" target="_blank" rel="noopener"><img id="dnImg" src="assets/donate_qr.png" alt="카카오페이 후원 QR" width="360" height="360"></a><small>카카오페이로 스캔</small></div></aside>
 </div>
 
 <form class="form" id="form" onsubmit="return false">
@@ -878,6 +877,33 @@ fieldset.ft-off{display:none}
   </fieldset>
 </form>
 </main>
+<div class="bgm-wrap"><section class="bgm" id="bgm" aria-label="BGM 플레이어">
+ <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/wRmXuN53ggw?si=YuYR61PQGllPxeu2" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
+ <div class="bgm-in">
+  <div class="bgm-lc"><div class="bgm-deck"><img src="bgm/deck.jpg" alt="턴테이블" width="1200" height="902" loading="lazy"><div class="bgm-disc"><img src="bgm/disc.png" alt="" width="676" height="676" loading="lazy"><div class="bgm-lb"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="bgmRing" d="M50 50m-33 0a33 33 0 1 1 66 0a33 33 0 1 1-66 0"/></defs><circle cx="50" cy="50" r="49" fill="#ececee"/><circle cx="50" cy="50" r="44" fill="none" stroke="#111" stroke-width="1"/><text font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#111" letter-spacing="1"><textPath href="#bgmRing">FFXIV · BGM · FINAL FANTASY XIV ·</textPath></text><circle cx="50" cy="50" r="5" fill="#bbb" stroke="#555"/></svg></div></div><img class="bgm-armi" src="bgm/arm.png" alt="" width="145" height="120" loading="lazy"></div></div>
+  <div class="bgm-side">
+   <div class="bgm-now">
+    <div class="bgm-top">
+     <div class="bgm-art"><div id="bgmYT"></div></div>
+     <div class="bgm-meta">
+      <div class="bgm-t" id="bgmT">FINAL FANTASY XIV BGM</div>
+      <canvas class="bgm-eq" id="bgmEq" aria-hidden="true"></canvas>
+      <div class="bgm-ct">
+     <button type="button" id="bgmPv" aria-label="이전 곡" title="이전 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6.5v11L3.5 12zM20.5 6.5v11L12.5 12z" fill="currentColor"/></svg></button>
+     <button type="button" class="bgm-pp" id="bgmPp" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+     <button type="button" id="bgmNx" aria-label="다음 곡" title="다음 곡"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 6.5v11l8-5.5zM3.5 6.5v11l8-5.5z" fill="currentColor"/></svg></button>
+    </div>
+      <div class="bgm-opt"><button type="button" class="s" id="bgmSh" aria-pressed="true" aria-label="랜덤 재생" title="랜덤 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c4 0 7 10 11 10H21M3 17h3.5c1.6 0 3-1.6 4.3-3.6M14 9.5c1-1.5 2.2-2.5 3.5-2.5H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="s" id="bgmLp" aria-pressed="true" aria-label="전체 반복" title="전체 반복"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h12M16.5 3.5 19 6l-2.5 2.5M20 13v2a3 3 0 0 1-3 3H5M7.5 20.5 5 18l2.5-2.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="bgm-lt" id="bgmLt" aria-expanded="false" aria-controls="bgmL" title="재생 목록"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>목록</span></button></div>
+     </div>
+    </div>
+    <div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><div class="bgm-bar" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bgmF"></i></div><span class="bgm-tm r" id="bgmD">-0:00</span></div>
+    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3.5L13 5.5v13l-4.5-4H5z" fill="currentColor"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+   </div>
+   <ol class="bgm-pl" id="bgmL" hidden></ol>
+  </div>
+ </div>
+ 
+</section></div>
 <div class="gd" id="gd" hidden role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="gd-hole" id="gdHole"></div>
 <div class="gd-box" id="gdBox"><p class="st" id="gdSt"></p><h3 id="gdT"></h3><div id="gdB"></div>
 <div class="gd-act"><button type="button" class="ghost" id="gdSkip">건너뛰기</button><div class="gd-dots" id="gdDots"></div><button type="button" class="gd-ok" id="gdOk">OK</button></div></div></div>
@@ -1057,7 +1083,10 @@ function proc(){if(SUB.src)procSub();const src=IMG.bg;if(!src){render();return}c
 /* ---- 카드 ---- */
 const stage=$('#stage'),card=document.createElement('div');stage.appendChild(card);
 const DIM={por:[1080,1440],lan:[1600,900]};
-function fit(){const[W,H]=DIM[S.ori];stage.style.maxWidth=S.ori==='por'?'640px':'100%';$('#dim').textContent=`${W} × ${H}`;const s=stage.clientWidth/W;card.style.transform=`scale(${s})`;stage.style.height=H*s+'px'}
+function fit(){const[W,H]=DIM[S.ori];$('#dim').textContent=`${W} × ${H}`;const rc=$('#rcol'),ps=$('#pvStick'),aw=Math.min(rc.clientWidth||stage.parentNode.clientWidth,S.ori==='por'?640:1e9);let s=aw/W;
+ if(innerWidth>900&&ps){const other=[...ps.children].filter(e=>e!==stage).reduce((a,e)=>a+e.offsetHeight+10,0);const mh=innerHeight-24-other-6;if(mh>200)s=Math.min(s,mh/H)}
+ stage.style.maxWidth=Math.floor(W*s)+'px';card.style.transform=`scale(${s})`;stage.style.height=H*s+'px'}
+addEventListener('resize',()=>fit());
 const ro=new ResizeObserver(fit);ro.observe(stage);
 
 function rows(){
@@ -1509,6 +1538,10 @@ document.fonts&&document.fonts.ready.then(render);
 document.fonts&&document.fonts.load("700 60px HeirofLight").then(render).catch(()=>{});
 
 
+
+/* ---- 후원 배너 ---- */
+{const dn=$('#dn'),dt=$('#dnT');let op=innerWidth>=1860;try{const v=localStorage.getItem('ff14-dn');if(v!==null)op=v==='1'}catch(e){}
+ const dset=o=>{dn.classList.toggle('open',o);dt.setAttribute('aria-expanded',o)};dset(op);dt.onclick=()=>{if(matchMedia('(max-width:900px)').matches)return;op=!dn.classList.contains('open');dset(op);try{localStorage.setItem('ff14-dn',op?'1':'0')}catch(e){}}}
 /* ---- 편집 탭 ---- */
 function ftab(v){$$('#ftabs [data-ft]').forEach(b=>{const on=b.dataset.ft===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$$('fieldset[data-ft]').forEach(f=>f.classList.toggle('ft-off',f.dataset.ft!==v))}
 $$('#ftabs [data-ft]').forEach(b=>b.onclick=()=>{ftab(b.dataset.ft);const f=$('#form');if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
