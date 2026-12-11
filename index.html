@@ -618,6 +618,26 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
 .md-hd.av{flex:none;border-radius:50%!important;border:2.5px solid #fff;box-shadow:0 0 0 2px var(--acc),0 8px 16px -8px rgba(0,0,0,.4)}
 .md-hd.av .ph0{background:radial-gradient(circle at 50% 38%,rgba(0,0,0,.18) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.18) 0 42%,transparent 43%),#dfe2e6!important}
 .md-pnr.sm{gap:9px}.md-pnr.sm .md-pnk{font-size:17px}
+.notice{display:flex;gap:14px 20px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:16px auto 0;max-width:1452px;padding:12px 16px;border:1px solid var(--ln);border-radius:12px;width:calc(100% - 48px)}
+.notice p{margin:0;font-size:12.5px;line-height:1.75;color:var(--mut)}
+.notice b{color:var(--ink);font-weight:500}
+#guideBtn{flex:none}
+.gd{position:fixed;inset:0;z-index:60}
+.gd[hidden]{display:none}
+.gd-hole{position:fixed;border:1.5px solid var(--ink);border-radius:12px;box-shadow:0 0 0 9999px rgba(2,3,4,.8),0 0 18px rgba(230,240,255,.35);transition:all .28s ease;pointer-events:none}
+.gd-hole.none{width:0!important;height:0!important;left:50%!important;top:50%!important;border:0}
+.gd-box{position:fixed;width:min(400px,calc(100vw - 28px));padding:18px 18px 14px;border:1.5px solid var(--lnS);border-radius:12px;background:#0a0b0d;transition:top .28s ease,left .28s ease}
+.gd-box .st{margin:0;font:11.5px 'Space Mono',monospace;color:var(--mut);letter-spacing:.08em}
+.gd-box h3{margin:4px 0 8px;font-size:17px}
+.gd-box h3::before{content:"// "}
+.gd-box p{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:#cfd6df}
+.gd-box ul{margin:4px 0 6px;padding-left:18px;font-size:13px;line-height:1.7;color:#cfd6df}
+.gd-box b{color:var(--ink)}
+.gd-act{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.gd-dots{display:flex;gap:5px}.gd-dots i{width:7px;height:7px;border-radius:2px;background:var(--lnS)}.gd-dots i.on{background:var(--ink)}
+.gd-ok{min-height:40px;padding:6px 20px;border:0;border-radius:8px;background:var(--ink);color:#050607;font:700 13px 'Noto Sans KR',sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.gd-hole,.gd-box{transition:none}}
+@media(max-width:900px){.notice{width:calc(100% - 32px)}.rcol{display:contents}.form{order:1}.rcol>.bgm{order:2}}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -634,9 +654,16 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
 <body>
 <header class="top">
   <h1>FFXIV // 트친소 메이커</h1>
-  <nav class="chips" data-ch="design" aria-label="디자인"><button data-v="ticket">01 // TICKET</button><button data-v="cyber">02 // CYBER</button><button data-v="romance">03 // MODERN</button></nav>
-  <p>편집 툴 포함 샘플 · 칸 배치와 글자 양 확인용 · 예시 값이 미리 들어 있어요</p>
+  <nav class="chips" data-ch="design" aria-label="디자인" id="designs"><button data-v="ticket">01 // TICKET</button><button data-v="cyber">02 // CYBER</button><button data-v="romance">03 // MODERN</button></nav>
+  <p>예시 값이 미리 들어 있어요 · 내 정보로 바꿔서 카드를 만들어 보세요</p>
 </header>
+<div class="notice"><div class="nt">
+  <p>// 입력한 내용과 이미지는 <b>이 브라우저 안에서만</b> 쓰이고, 어디에도 올라가지 않아요.</p>
+  <p>// 틀의 저작권은 제작자 <b>톢(@T0KK1_OuO)</b>에게 있습니다. <b>출처 표기는 지우지 말아주세요.</b></p>
+  <p>// 제작한 이미지는 <b>메인트, 트친소</b>등 <b>비상업적 사용만 가능하며 상업적 이용이 불가</b>합니다.</p>
+  <p>// <b>레이아웃을 변경하지 않는 선</b>에서 그림이나 이미지를 추가, 폰트 변경 정도의 <b>2차 가공이 가능</b>합니다.</p>
+  <p>// 카톡·트위터 등 앱 안에서 열면 저장이 안 돼요. <b>링크를 복사해 사파리·크롬에서 열어 주세요.</b></p></div>
+  <button type="button" class="ghost" id="guideBtn">? 사용 가이드</button></div>
 
 <main class="app">
 <div class="rcol" id="rcol">
@@ -644,7 +671,6 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
     <div class="chips" id="oriC"><button data-v="por" class="on">세로</button><button data-v="lan">가로</button></div></div>
   <div class="stage" id="stage"></div>
   <div class="savebar"><button type="button" id="saveB">이미지로 저장하기</button><label><input type="checkbox" id="hiB" checked> 2배 크기</label><span id="saveMsg" role="status"></span></div>
-  <p class="note">// 입력한 내용과 이미지는 이 브라우저 안에서만 쓰이고, 어디에도 올라가지 않아요.</p>
   <div id="saveOv" hidden><div><p>이미지를 길게 눌러 저장해 주세요.</p><img id="saveImg" alt="저장할 이미지"><button type="button" id="saveX">닫기</button></div></div>
 <section class="bgm" id="bgm" aria-label="BGM 플레이어">
  <div class="bgm-hd"><b>// MUSIC</b><a class="bgm-src" href="https://youtu.be/wRmXuN53ggw?si=YuYR61PQGllPxeu2" target="_blank" rel="noopener">출처 · YouTube ↗</a></div>
@@ -676,14 +702,14 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
 </div>
 
 <form class="form" id="form" onsubmit="return false">
-  <fieldset><legend>01 카드 설정</legend>
+  <fieldset id="fs01"><legend>01 카드 설정</legend>
     <div class="f"><span>카드 톤</span><div class="chips" data-ch="theme"><button data-v="silver">실버 · 라이트</button><button data-v="black">블랙 · 다크</button></div></div>
     <div data-d="cyber romance" class="f"><span>포인트 컬러</span><div class="row2" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><input type="color" data-f="acc"><div class="chips" data-ch="acc"><button data-v="#7B7BFF">블루</button><button data-v="#FF2E3C">레드</button><button data-v="#B6FF3B">그린</button><button data-v="#FF3FA4">핑크</button><button data-v="#2EE6FF">시안</button><button data-v="#FF5A1F">오렌지</button><button data-v="#9B5CFF">퍼플</button><button data-v="#C8333B">레드</button><button data-v="#4F7C74">세이지</button><button data-v="#9B4D5A">로즈</button><button data-v="#B08A5A">골드</button><button data-v="#111317">블랙</button></div></div></div>
     <div data-d="cyber" class="f"><span>캐릭터 이미지 톤</span><div class="chips" data-ch="tint"><button data-v="ink">모노</button><button data-v="acc">네온 컬러</button></div></div>
     <div class="f"><span>이름 글꼴</span><div class="chips" data-ch="nf"><button data-v="goth">고딕 · 검은고딕</button><button data-v="serif">세리프 · 빛의 계승자</button><button data-v="orbit">오르빗 · 사이버</button><button data-v="modern">모던 · 인터</button></div></div>
   </fieldset>
 
-  <fieldset><legend>02 이미지</legend>
+  <fieldset id="fs02"><legend>02 이미지</legend>
     <div class="chips imgtab" data-ch="imgTab"><button data-v="main">메인 이미지</button><button data-v="sub" id="subTabBtn">서브 이미지</button></div>
     <p class="hint" data-tab="sub">CYBER 디자인에서 쓰여요. 세로는 오른쪽 아래 확대 창(비우면 메인 이미지를 확대해서 채움), 가로는 왼쪽 정보 패널의 배경(비우면 포인트 컬러 단색)에 들어가요. MODERN에서는 메인 캐릭터 뒤 큰 배경 패널에 들어가요(비우면 빈 패널).</p>
     <div class="f"><span id="upLbl">메인 캐릭터 이미지</span><span class="hint" data-d="romance">MODERN은 배경을 지운 전신 PNG를 넣어 주세요. 발끝이 큰 이미지 패널 아래쪽에 맞춰져요.</span><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upBg"><button type="button" class="ghost" id="rmImg">빼기</button></div></div>
@@ -703,7 +729,7 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
     <div data-d="romance" style="display:grid;gap:10px"><div class="sub">컬러 팔레트</div><div class="f" style="display:flex;gap:14px;align-items:center"><input type="color" data-f="pal1"><input type="color" data-f="pal2"><input type="color" data-f="pal3"><span class="hint" style="margin:0">MODERN 전용 · 대표 색 3가지</span></div><p class="hint">MODERN 전용 · 왼쪽 프로필 카드의 추가 이미지 2칸과 오른쪽 두상(표정) 2칸이에요. 비워 두면 빈 칸으로 남아요.</p><div class="sub">프로필 사진 (닉네임 앞 동그라미)</div><div class="f"><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upH5"><button type="button" class="ghost" data-rmh="5">빼기</button></div></div><label class="rng"><span>확대 · 축소</span><input type="range" data-f="h5z" min="1" max="4" step="0.01"><output></output></label><label class="rng"><span>좌 · 우</span><input type="range" data-f="h5x" min="-50" max="50" step="0.5"><output></output></label><label class="rng"><span>위 · 아래</span><input type="range" data-f="h5y" min="-50" max="50" step="0.5"><output></output></label><div class="sub">추가 이미지 01</div><div class="f"><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upH3"><button type="button" class="ghost" data-rmh="3">빼기</button></div></div><label class="rng"><span>확대 · 축소</span><input type="range" data-f="h3z" min="1" max="4" step="0.01"><output></output></label><label class="rng"><span>좌 · 우</span><input type="range" data-f="h3x" min="-50" max="50" step="0.5"><output></output></label><label class="rng"><span>위 · 아래</span><input type="range" data-f="h3y" min="-50" max="50" step="0.5"><output></output></label><div class="sub">추가 이미지 02</div><div class="f"><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upH4"><button type="button" class="ghost" data-rmh="4">빼기</button></div></div><label class="rng"><span>확대 · 축소</span><input type="range" data-f="h4z" min="1" max="4" step="0.01"><output></output></label><label class="rng"><span>좌 · 우</span><input type="range" data-f="h4x" min="-50" max="50" step="0.5"><output></output></label><label class="rng"><span>위 · 아래</span><input type="range" data-f="h4y" min="-50" max="50" step="0.5"><output></output></label><div class="sub">두상 01</div><div class="f"><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upH1"><button type="button" class="ghost" data-rmh="1">빼기</button></div></div><label class="rng"><span>확대 · 축소</span><input type="range" data-f="h1z" min="1" max="4" step="0.01"><output></output></label><label class="rng"><span>좌 · 우</span><input type="range" data-f="h1x" min="-50" max="50" step="0.5"><output></output></label><label class="rng"><span>위 · 아래</span><input type="range" data-f="h1y" min="-50" max="50" step="0.5"><output></output></label><div class="sub">두상 02</div><div class="f"><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upH2"><button type="button" class="ghost" data-rmh="2">빼기</button></div></div><label class="rng"><span>확대 · 축소</span><input type="range" data-f="h2z" min="1" max="4" step="0.01"><output></output></label><label class="rng"><span>좌 · 우</span><input type="range" data-f="h2x" min="-50" max="50" step="0.5"><output></output></label><label class="rng"><span>위 · 아래</span><input type="range" data-f="h2y" min="-50" max="50" step="0.5"><output></output></label></div>
   </fieldset>
 
-  <fieldset><legend>03 기본 정보</legend>
+  <fieldset id="fs03"><legend>03 기본 정보</legend>
     <div class="f"><span>이름 (티켓 큰 글씨)</span><input type="text" data-f="name" maxlength="14"></div>
     <div class="f"><span>칭호</span><input type="text" data-f="title" maxlength="18"></div>
     <div class="row2"><div class="f"><span>트위터 아이디</span><input type="text" data-f="handle" maxlength="16"></div><div class="f"><span>인게임 닉네임</span><input type="text" data-f="nick" maxlength="21"></div></div>
@@ -724,12 +750,12 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
     <div class="row2"><div class="f"><span>메인퀘스트</span><select data-f="msq"></select></div><div class="f"><span>진행 상태</span><div class="chips" data-ch="msqs"><button data-v="진행 중">진행 중</button><button data-v="완료">완료</button></div></div></div>
   </fieldset>
 
-  <fieldset><legend>04 메인 직업 (전투 직업, 여러 개 선택)</legend>
+  <fieldset id="fs04"><legend>04 메인 직업 (전투 직업, 여러 개 선택)</legend>
     <div id="jobPick" class="jp"></div>
     <p class="hint">한 역할의 직업을 전부 고르면 개별 아이콘 대신 그 역할 아이콘 하나로 묶여요. (마법 공격은 청마도사를 빼고 4종 기준)</p>
   </fieldset>
 
-  <fieldset><legend>05 성향</legend>
+  <fieldset id="fs05"><legend>05 성향</legend>
     <div class="f"><span>플레이스타일</span><div class="chips" data-mc="style"><button data-v="전투">전투</button><button data-v="제작">제작</button><button data-v="채집">채집</button><button data-v="스토리">스토리</button><button data-v="친목">친목</button><button data-v="하우징">하우징</button><button data-v="스샷">스샷</button></div></div>
     <div class="f"><span>타 장르 언급</span><div class="chips" data-ch="oth"><button data-v="없음">없음</button><button data-v="있음">있음</button><button data-v="많음">많음</button></div></div>
     <div class="f"><span>연령대</span><div class="chips" data-ch="age"><button data-v="비공개">비공개</button><button data-v="청소년">청소년</button><button data-v="성인">성인</button></div></div>
@@ -738,12 +764,12 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
     <div class="f"><span>요즘은</span><input type="text" data-f="now" maxlength="30"><span class="cnt" data-c="now"></span></div>
   </fieldset>
 
-  <fieldset><legend>06 주로 플레이하는 시간</legend>
+  <fieldset id="fs06"><legend>06 주로 플레이하는 시간</legend>
     <div class="ptg" id="ptg"></div>
     <div class="chips" data-mc="tx"><button data-v="규칙적이지 않음">항상 규칙적이지 않음</button><button data-v="PC방">PC방 유저</button><button data-v="해외">해외 유저</button></div>
   </fieldset>
 
-  <fieldset><legend>07 꾸밈 이미지</legend>
+  <fieldset id="fs07"><legend>07 꾸밈 이미지</legend>
     <p class="hint">내 이미지를 카드에 붙일 수 있어요. 미리보기에서 이미지를 끌어서 옮기고, 오른쪽 아래 손잡이로 크기·회전, 오른쪽 위 ×로 삭제해요.</p>
     <div class="sub">PNG 추가</div>
     <p class="hint">배경이 투명한 PNG를 넣어 주세요. 여러 장을 한 번에 골라도 돼요.</p>
@@ -772,6 +798,9 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
   </fieldset>
 </form>
 </main>
+<div class="gd" id="gd" hidden role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="gd-hole" id="gdHole"></div>
+<div class="gd-box" id="gdBox"><p class="st" id="gdSt"></p><h3 id="gdT"></h3><div id="gdB"></div>
+<div class="gd-act"><button type="button" class="ghost" id="gdSkip">건너뛰기</button><div class="gd-dots" id="gdDots"></div><button type="button" class="gd-ok" id="gdOk">OK</button></div></div></div>
 
 <script src="modern-screenshot.js"></script>
 <script>
@@ -1349,6 +1378,37 @@ $('#ckX').onclick=()=>{CK.src=CK.out=null;$('#ckBox').hidden=true};
 syncForm();fit();stkSync();render();
 document.fonts&&document.fonts.ready.then(render);
 document.fonts&&document.fonts.load("700 60px HeirofLight").then(render).catch(()=>{});
+
+/* ---- 사용 가이드 ---- */
+{const G=[
+ {t:'FF14 트친소 메이커',b:'<p>정보와 이미지를 넣으면 트친소 카드 이미지를 만들어 줘요. 처음이라면 어디에서 무엇을 바꾸는지 짧게 안내할게요.</p>'},
+ {sel:'#designs',t:'디자인 고르기',b:'<ul><li><b>01 // TICKET</b> 고딕 종이 티켓</li><li><b>02 // CYBER</b> 사이버 UI 창</li><li><b>03 // MODERN</b> 글래스모피즘 · 전신 캐릭터</li></ul><p>입력한 내용은 디자인을 바꿔도 그대로 남아요.</p>'},
+ {sel:'#oriC',t:'세로 · 가로',b:'<p>미리보기 위에서 카드 방향을 <b>세로(1080×1440)</b> / <b>가로(1600×900)</b>로 바꿀 수 있어요.</p>'},
+ {sel:'#fs01',t:'01 카드 설정',b:'<ul><li>카드 톤 <b>라이트 / 다크</b></li><li><b>포인트 컬러</b> (CYBER · MODERN)</li><li><b>이름 글꼴</b> 고딕 · 빛의 계승자 · 오르빗 · 모던</li></ul>'},
+ {sel:'#fs02',t:'02 이미지',b:'<ul><li><b>메인 / 서브(배경) 이미지</b>를 따로 올리고 각각 효과를 줄 수 있어요</li><li><b>크로마키</b>: 사진에서 배경을 눌러 그 색 지우기</li><li><b>사진 편집</b>: 확대 · 축소 · 회전 · 위치</li><li>MODERN은 배경을 지운 <b>전신 PNG</b>가 잘 어울려요</li></ul>'},
+ {sel:'#fs03',t:'03 기본 정보',b:'<ul><li>닉네임 · 칭호 · 트위터 아이디 · 한마디</li><li>서버 · 종족 · 자유부대 · 총사령부 · 메인 퀘스트 진행도 등</li></ul><p>비워 둔 칸은 카드에 <b>-</b>로 표시돼요.</p>'},
+ {sel:'#fs04',t:'04 ~ 06 직업 · 성향 · 시간',b:'<ul><li>전투 직업은 <b>여러 개</b> 고를 수 있어요. 한 역할을 다 고르면 역할 아이콘으로 묶여요</li><li>플레이 스타일 · 좋아하는 것 · 싫어하는 것 · 요즘 하는 것</li><li>평일 · 주말 · 휴일 시간대</li></ul>'},
+ {sel:'#fs07',t:'07 꾸밈 이미지',b:'<p>스티커처럼 <b>PNG를 올려 카드 위에 배치</b>할 수 있어요. 미리보기에서 끌어서 옮기고, 크기 · 회전 · 앞뒤 순서를 조절해요.</p>'},
+ {sel:'#saveB',alt:'#stage',t:'저장하기',b:'<p>다 만들었다면 미리보기 아래 <b>이미지로 저장하기</b>를 눌러 PNG로 받으세요. <b>2배 크기</b>로 선명하게 저장할 수도 있어요.</p><p>이 안내는 위쪽 <b>? 사용 가이드</b> 버튼으로 다시 볼 수 있어요.</p>'}];
+ const gd=$('#gd'),hole=$('#gdHole'),box=$('#gdBox');let gi=0;
+ const dots=$('#gdDots');G.forEach(()=>dots.append(document.createElement('i')));
+ const tgt=g=>g.sel&&(document.querySelector(g.sel)||(g.alt&&document.querySelector(g.alt)));
+ function pos(){const g=G[gi],t=tgt(g),vw=innerWidth,vh=innerHeight,bw=box.offsetWidth,bh=box.offsetHeight;
+  if(!t){hole.className='gd-hole none';box.style.left=(vw-bw)/2+'px';box.style.top=Math.max(14,(vh-bh)/2)+'px';return}
+  const r=t.getBoundingClientRect(),p=6;hole.className='gd-hole';hole.style.left=(r.left-p)+'px';hole.style.top=(r.top-p)+'px';hole.style.width=(r.width+p*2)+'px';hole.style.height=(r.height+p*2)+'px';
+  let top=r.bottom+16;if(top+bh>vh-12)top=r.top-bh-16;if(top<12)top=Math.max(12,vh-bh-12);
+  let left=Math.min(vw-bw-14,Math.max(14,r.left+r.width/2-bw/2));box.style.left=left+'px';box.style.top=top+'px'}
+ function show(){const g=G[gi];
+  $('#gdSt').textContent='GUIDE '+String(gi+1).padStart(2,'0')+' / '+String(G.length).padStart(2,'0');$('#gdT').textContent=g.t;$('#gdB').innerHTML=g.b;
+  [...dots.children].forEach((d,i)=>d.className=i===gi?'on':'');$('#gdOk').textContent=gi===G.length-1?'시작하기':'OK';$('#gdSkip').style.visibility=gi===G.length-1?'hidden':'';
+  const t=tgt(g);if(t){const r=t.getBoundingClientRect();t.scrollIntoView({block:r.height>innerHeight*.6?'start':'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  pos();setTimeout(pos,400);$('#gdOk').focus({preventScroll:true})}
+ function open(){gi=0;gd.hidden=false;show()}
+ function close(){gd.hidden=true;try{localStorage.setItem('ff14-guide','1')}catch(e){}}
+ $('#gdOk').onclick=()=>{if(gi<G.length-1){gi++;show()}else close()};$('#gdSkip').onclick=close;$('#guideBtn').onclick=open;
+ addEventListener('resize',()=>{if(!gd.hidden)pos()});addEventListener('scroll',()=>{if(!gd.hidden)pos()},{passive:true});
+ addEventListener('keydown',e=>{if(gd.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();$('#gdOk').click()}});
+ let seen=false;try{seen=localStorage.getItem('ff14-guide')==='1'}catch(e){}if(!seen)setTimeout(open,600)}
 
 {const b=document.getElementById('saveB'),m=document.getElementById('saveMsg');
 b.onclick=async()=>{if(!window.modernScreenshot){m.textContent='이미지 도구를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.';return}
