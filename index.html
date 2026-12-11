@@ -766,8 +766,7 @@ fieldset.ft-off{display:none}
   <nav class="ftabs" id="ftabs" role="tablist" aria-label="편집 메뉴"><button type="button" role="tab" data-ft="card">카드 설정</button><button type="button" role="tab" data-ft="img">이미지 설정</button><button type="button" role="tab" data-ft="prof">프로필</button><button type="button" role="tab" data-ft="deco">꾸미기</button></nav>
   <fieldset id="fs01" data-ft="card"><legend>01 카드 설정</legend>
     <div class="f"><span>카드 톤</span><div class="chips" data-ch="theme"><button data-v="silver">실버 · 라이트</button><button data-v="black">블랙 · 다크</button></div></div>
-    <div data-d="cyber romance" class="f"><span>포인트 컬러</span><div class="row2" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><input type="color" data-f="acc"><div class="chips" data-ch="acc"><button data-v="#7B7BFF">블루</button><button data-v="#FF2E3C">레드</button><button data-v="#B6FF3B">그린</button><button data-v="#FF3FA4">핑크</button><button data-v="#2EE6FF">시안</button><button data-v="#FF5A1F">오렌지</button><button data-v="#9B5CFF">퍼플</button><button data-v="#C8333B">레드</button><button data-v="#4F7C74">세이지</button><button data-v="#9B4D5A">로즈</button><button data-v="#B08A5A">골드</button><button data-v="#111317">블랙</button></div></div></div>
-    <div data-d="cyber" class="f"><span>캐릭터 이미지 톤</span><div class="chips" data-ch="tint"><button data-v="ink">모노</button><button data-v="acc">네온 컬러</button></div></div>
+    <div data-d="cyber romance" class="f"><span>포인트 컬러 <small class="hint" style="display:inline">* 왼쪽 색 상자를 누르면 원하는 색으로 자유롭게 바꿀 수 있어요</small></span><div class="row2" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><input type="color" data-f="acc" title="색 직접 고르기"><div class="chips" data-ch="acc"><button data-v="#7B7BFF">블루</button><button data-v="#E0313B">레드</button><button data-v="#B6FF3B">그린</button><button data-v="#FF3FA4">핑크</button><button data-v="#2EE6FF">시안</button><button data-v="#FF5A1F">오렌지</button><button data-v="#9B5CFF">퍼플</button><button data-v="#C9A45C">골드</button><button data-v="#111317">블랙</button></div></div></div>
     <div class="f"><span>이름 글꼴</span><div class="chips" data-ch="nf"><button data-v="goth">고딕 · 검은고딕</button><button data-v="serif">세리프 · 빛의 계승자</button><button data-v="orbit">오르빗 · 사이버</button><button data-v="modern">모던 · 인터</button></div></div>
   </fieldset>
 
@@ -886,7 +885,7 @@ const MSQ=['신생 에오르제아 (2.x)','창천의 이슈가르드 (3.x)','홍
 const COLS=['새벽','아침','오전','오후','저녁','심야'],TROWS=['평일','주말','휴일'];
 
 const NF={ticket:'serif',cyber:'orbit',romance:'modern'};
-const ACCD={cyber:'#7B7BFF',romance:'#C8333B'};let roFirst=true;
+const ACCD={cyber:'#7B7BFF',romance:'#E0313B'};let roFirst=true;
 const S={h5z:1,h5x:0,h5y:0,pal1:'#C8333B',pal2:'#E9D9C4',pal3:'#2A2D34',h3z:1,h3x:0,h3y:0,h4z:1,h4x:0,h4y:0,h1z:1,h1x:0,h1y:0,h2z:1,h2x:0,h2y:0,imgTab:'main',sub:{mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0},design:'ticket',acc:'#7B7BFF',tint:'ink',theme:'silver',ori:'por',cpr:'1',mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0,
  name:'Nick Name',title:'칭호입력',handle:'@x_for_ff14',nick:'Nick Name',same:'1',
  bio:'한마디를 작성해 주세요.',
