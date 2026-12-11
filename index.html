@@ -713,6 +713,10 @@ fieldset.ft-off{display:none}
 .card.tf-mono :is(.hd .H,.ttl2,.nice,.lbl,.cx-top span,.cl-badges>b,.cy-lb,.cwb>span,.cwb .tabs span,.cx-g b,.cx-n>b,.md-gh span,.md-bt-l em,.md-meta .row>*){font-family:'Space Mono','Noto Sans KR',monospace!important}
 .tk-wol .nice{font-size:24px}
 .tk-bot .ab{pointer-events:auto}
+.cx-ign{display:flex!important;flex-direction:column;justify-content:center;gap:2px}
+.cx-ign .T{font-size:10px;letter-spacing:.16em;opacity:.75}
+.cx-ign b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15;font-weight:700}
+.cl-ign{margin:0;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -1212,9 +1216,10 @@ function renderCyPor(){
   cm('torus',830,72,202)+cm('spark',800,212,32,'',1)+cm('trirow',818,813,99,'',1)+
   /* 오른쪽 열 */
   cyBox(828,iy,204,170,'cx-plain cx-glb',`${cm('globe',22,28,156)}<b class="O">${cyReg()}</b>`)+
-  cyBox(828,iy+186,204,110,'cx-plain cx-no',`<span class="T">No.</span><b class="O">FF14</b><small class="T">FINAL FANTASY XIV</small>`)+
-  cyBox(828,iy+312,204,0,'cx-plain',`<p class="cx-ttl">${CHV}<span>${esc(S.title)}</span>${CHV.replace('class="chv"','class="chv r"')}</p>`, S.title?'':'display:none')+
-  cyBox(828,iy+404,204,0,'cx-plain',cyFine())+
+  cyBox(828,iy+182,204,62,'cx-plain cx-ign',`<span class="T">IN-GAME NAME</span><b class="O" style="font-size:${ignFs(S.nick,204)}px">${esc(S.nick)||'-'}</b>`)+
+  cyBox(828,iy+256,204,96,'cx-plain cx-no',`<span class="T">No.</span><b class="O">FF14</b><small class="T">FINAL FANTASY XIV</small>`)+
+  cyBox(828,iy+366,204,0,'cx-plain',`<p class="cx-ttl">${CHV}<span>${esc(S.title)}</span>${CHV.replace('class="chv"','class="chv r"')}</p>`, S.title?'':'display:none')+
+  cyBox(828,iy+446,204,0,'cx-plain',cyFine())+
   /* 이미지 오른쪽 아래 겹치는 작은 확대 창 */
   cyFrame(690,iy+ih-176,320,190,'z-index:2',cySub(320,190,2.3,.5,.32)||undefined)+
   `<span class="ab cx-tag T" style="left:706px;top:${iy+ih-162}px;z-index:3">${SUB.url?'SUB.IMG':'ZOOM ×2.3'}</span>`+
@@ -1239,6 +1244,7 @@ function cw(v,title,html,ex){
   return `<div class="cw cw-${v}" style="${ex||''}">${bar}<div class="cwc">${html}</div>${foot}</div>`;
 }
 const cl2=(k,x,y,w,h,c)=>`<i class="cm${c?' '+c:''}" style="--m:url(${CI[k][0]});left:${x}px;top:${y}px;width:${w}px;height:${h}px"></i>`;
+const ignFs=(t,w)=>{const n=[...String(t||'-')].reduce((a,c)=>a+(/[ -~]/.test(c)?.62:1),0);return Math.max(12,Math.min(22,Math.floor(w/Math.max(1,n))))};
 function renderCyLan(){
   const ix=300,iw=1300,CW=690;
   const bg=SUB.url?`<div class="cl-box-bg">${cySub(CW,900)}</div>`:`<div class="cl-box-bg solid"></div>`;
@@ -1249,7 +1255,7 @@ function renderCyLan(){
   cl2('L_hudL_hi',20,222,180,628,'w')+cl2('L_hudR_hi',527,70,112,454,'w')+cl2('L_hudR_ink',527,70,112,454,'')+cl2('L_star_ink',1531,701,24,22,'')+cm('spark',593,107,8)+
   `<div class="ab cl-badges T" style="right:28px;top:26px"><span class="st"></span><b class="O">FINAL FANTASY XIV</b><span class="bx">${tno()}</span><span class="bx">${cyReg()}</span></div>`+
   `<div class="ab cl-stk" style="left:31px;top:19px;width:600px" data-nw="600">${cyStack(90)}</div>`+
-  `<div class="ab cl-colw" style="left:30px;top:206px;width:268px">${cw('app','MAIN.JOB',`${cyJobs(236,84)}`)}${cw('term','PROFILE.DAT',cyRows())}</div>`+
+  `<div class="ab cl-colw" style="left:30px;top:206px;width:268px">${cw('term','IN-GAME.NAME',`<p class="cl-ign O" style="font-size:${ignFs(S.nick,236)}px">${esc(S.nick)||'-'}</p>`)}${cw('app','MAIN.JOB',`${cyJobs(236,84)}`)}${cw('term','PROFILE.DAT',cyRows())}</div>`+
   `<div class="ab cl-colw" style="left:316px;top:206px;width:330px">${cw('tab','PLAY.TIME',cyTime())}${cw('dlg','PLAY.STYLE',`<div>${cyStyle()}</div><div style="margin-top:8px">${cyAbout()}</div>`)}</div>`+
   `<div class="ab cl-colw" style="left:316px;top:681px;width:330px">${cw('pop','ID.CARD',`<p class="cl-id"><span class="ttl O">${S.title?`${CHV}<b>${esc(S.title)}</b>${CHV.replace('class="chv"','class="chv r"')}`:''}</span><span class="bx T">${esc(S.handle)}</span></p><p class="cl-bio T">${escBio()}</p>`)}</div>`+
   cyCred(1000,872,572);
