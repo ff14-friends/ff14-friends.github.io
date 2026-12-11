@@ -1030,8 +1030,8 @@ function fxRun(src,useKey,mxs,cfg){const C=cfg||S;
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,0,0,w,h);
  let K=useKey&&C.bkOn==='on';
  const d=x.getImageData(0,0,w,h),p=d.data;if(K)key(d,C.bkCol,C.bkTol,C.bkSoft,C.bkFl!=='all');
- if(+C.sat||+C.hueR){const sv=1+(+C.sat||0)/100,a=(+C.hueR||0)*Math.PI/180,C=Math.cos(a),Sn=Math.sin(a),lr=.213,lg=.715,lb=.072;
-  const H=[lr+C*(1-lr)-Sn*lr,lg-C*lg-Sn*lg,lb-C*lb+Sn*(1-lb),lr-C*lr+Sn*.143,lg+C*(1-lg)+Sn*.14,lb-C*lb-Sn*.283,lr-C*lr-Sn*(1-lr),lg-C*lg+Sn*lg,lb+C*(1-lb)+Sn*lb];
+ if(+C.sat||+C.hueR){const sv=1+(+C.sat||0)/100,a=(+C.hueR||0)*Math.PI/180,Co=Math.cos(a),Sn=Math.sin(a),lr=.213,lg=.715,lb=.072;
+  const H=[lr+Co*(1-lr)-Sn*lr,lg-Co*lg-Sn*lg,lb-Co*lb+Sn*(1-lb),lr-Co*lr+Sn*.143,lg+Co*(1-lg)+Sn*.14,lb-Co*lb-Sn*.283,lr-Co*lr-Sn*(1-lr),lg-Co*lg+Sn*lg,lb+Co*(1-lb)+Sn*lb];
   for(let i=0;i<N*4;i+=4){const r=p[i],gg=p[i+1],b=p[i+2];let R2=H[0]*r+H[1]*gg+H[2]*b,G2=H[3]*r+H[4]*gg+H[5]*b,B2=H[6]*r+H[7]*gg+H[8]*b;const L=lr*R2+lg*G2+lb*B2;
    p[i]=L+(R2-L)*sv;p[i+1]=L+(G2-L)*sv;p[i+2]=L+(B2-L)*sv}}
  const cf=259*(C.ct+255)/(255*(259-C.ct)),adj=v=>{v=cf*(v-128)+128+C.br;return v<0?0:v>255?255:v};
