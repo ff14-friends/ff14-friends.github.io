@@ -164,7 +164,7 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
 .cred{font:700 11px 'Space Mono',monospace;letter-spacing:.12em;opacity:.75;white-space:nowrap}
 .glb{color:var(--ink)}
 .mk{position:absolute;display:block;background:var(--ink);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;pointer-events:none}
-.mk.in{position:relative;margin:0 auto}
+.mk.in{position:relative;margin:0 auto;justify-self:center;align-self:center}
 .fl{position:absolute;background:var(--ink);pointer-events:none}
 .pb{position:absolute;background:var(--pa)}
 /* 고딕 장식 */
@@ -822,7 +822,7 @@ fieldset.ft-off{display:none}
 
   <fieldset id="fs03" data-ft="prof"><legend>03 기본 정보</legend>
     <div class="f"><span>이름 (티켓 큰 글씨)</span><input type="text" data-f="name" maxlength="14"></div>
-    <div class="f"><span>칭호</span><input type="text" data-f="title" maxlength="18"></div>
+    <div class="f"><span>칭호</span><input type="text" data-f="title" maxlength="30"></div>
     <div class="row2"><div class="f"><span>트위터 아이디</span><input type="text" data-f="handle" maxlength="16"></div><div class="f"><span>인게임 닉네임</span><input type="text" data-f="nick" maxlength="21"></div></div>
     <div class="f"><span>한마디 (티켓 아래쪽 문단) <small class="hint" style="display:inline">* Enter로 줄을 나눌 수 있어요</small></span><textarea data-f="bio" maxlength="90"></textarea><span class="cnt" data-c="bio"></span></div>
     <div class="row2">
@@ -1126,7 +1126,7 @@ function gothicFrame(L,T,W,H,C,i){
   const ln=(x,y,w,h)=>`<i class="fl" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></i>`;
   return ln(xs,T+i,ws,o)+ln(xs,T+i+a,ws,t)+ln(xs,T+H-i-o,ws,o)+ln(xs,T+H-i-a-t,ws,t)+
    ln(L+i,ys,o,hs)+ln(L+i+a,ys,t,hs)+ln(L+W-i-o,ys,o,hs)+ln(L+W-i-a-t,ys,t,hs)+
-   mk('corner',L+i,T+i,C)+mk('corner',L+W-i-C,T+i,C,'transform:scaleX(-1)')+mk('corner',L+i,T+H-i-C,C,'transform:scaleY(-1)')+mk('corner',L+W-i-C,T+H-i-C,C,'transform:scale(-1,-1)');
+   mk('corner',L+i,T+i,C)+mk('corner',L+W-i-C,T+i,C,'transform:scaleX(-1)')+mk('corner',L+i,T+H-i-C,C,'transform:scaleY(-1)')+mk('corner',L+W-i-C,T+H-i-C,C,'transform:rotate(180deg)');
 }
 const perfOrn=(k,cx,cy,w)=>{const[,iw,ih]=OI[k],h=Math.round(w*ih/iw);return mk(k,cx-w/2,cy-h/2,w)};
 /* 절취선: 가운데 장식 자리만 비우고 양쪽으로 */
