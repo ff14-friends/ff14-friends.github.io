@@ -737,6 +737,10 @@ fieldset.ft-off{display:none}
 @media(max-width:900px){.rcol>.dn{order:3}
  .dn,.dn:not(.open){position:static;transform:none;width:auto;margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) 132px;align-items:center;gap:14px;padding:14px 18px}
  .dn .dn-t{cursor:default}.dn .dn-q,.dn:not(.open) .dn-q{max-height:none;opacity:1;margin:0}}
+.rng{grid-template-columns:7.5em minmax(0,1fr) 4.8em!important}
+.rng-n{width:100%;min-height:0!important;height:32px;padding:3px 6px;text-align:right;border:1px solid var(--gl);border-radius:2px;background:rgba(0,0,0,.35);color:var(--gg2);font:14px 'Cormorant Garamond','Noto Serif KR',serif;-moz-appearance:textfield}
+.rng-n::-webkit-outer-spin-button,.rng-n::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rng-n:focus{outline:none;border-color:var(--gg);box-shadow:0 0 10px rgba(200,205,212,.18)}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -1532,6 +1536,17 @@ async function restoreImgs(){let any=false;
  if(S.design==='romance'&&roFirst){roFirst=false;setTimeout(roSample,0)}
  restoring=false;if(any)proc();else render()}
 $('#resetAll').onclick=()=>{if(!confirm('입력한 내용과 이미지를 모두 지우고 처음 상태로 되돌릴까요?'))return;try{localStorage.removeItem('ff14-s1')}catch(e){}restoring=true;const go=()=>location.reload();try{DB.clear().then(go,go)}catch(e){go()}};
+
+/* ---- 슬라이더 옆 숫자 직접 입력 ---- */
+const syncNums=()=>$$('.rng').forEach(l=>{const r=l.querySelector('input[type=range]'),n=l.querySelector('.rng-n');if(r&&n&&document.activeElement!==n)n.value=r.value});
+$$('.rng').forEach(l=>{const r=l.querySelector('input[type=range]');if(!r)return;const o=l.querySelector('output'),n=document.createElement('input');
+ n.type='number';n.className='rng-n';n.min=r.min;n.max=r.max;n.step=r.step||1;n.inputMode='decimal';n.setAttribute('aria-label',(l.querySelector('span')||{}).textContent+' 값');
+ if(o)o.replaceWith(n);else l.append(n);
+ const commit=()=>{let v=parseFloat(n.value);if(isNaN(v)){n.value=r.value;return}v=Math.min(+r.max,Math.max(+r.min,v));r.value=v;n.value=r.value;r.dispatchEvent(new Event('input',{bubbles:true}));r.dispatchEvent(new Event('change',{bubbles:true}))};
+ n.addEventListener('change',commit);n.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();n.blur()}});n.addEventListener('click',e=>e.preventDefault());
+ r.addEventListener('input',()=>{n.value=r.value})});
+{const _sf=syncForm;syncForm=function(){const x=_sf.apply(this,arguments);syncNums();return x}}
+{const _ss=stkSync;stkSync=function(){const x=_ss.apply(this,arguments);syncNums();return x}}
 restoreText();
 syncForm();fit();stkSync();render();restoreImgs();
 document.fonts&&document.fonts.ready.then(render);
