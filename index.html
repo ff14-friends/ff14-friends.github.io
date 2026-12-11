@@ -802,6 +802,7 @@ fieldset.ft-off{display:none}
     <div class="f"><div class="chips" data-ch="bkOn"><button data-v="off">끄기</button><button data-v="on">켜기</button></div></div>
     <div class="pick"><canvas id="bPick" width="10" height="10" aria-label="사진을 눌러 지울 색 고르기"></canvas><div class="kc"><input type="color" data-f="bkCol" aria-label="지울 색"><span>지울 색</span></div></div>
     <p class="hint">위 사진에서 지우고 싶은 배경 부분을 누르면 그 색을 골라요.</p>
+    <div class="f"><span>지우는 범위</span><div class="chips" data-ch="bkFl"><button data-v="out">바깥 배경만 지우기</button><button data-v="all">같은 색 전부 지우기</button></div><span class="hint">바깥 배경만: 가장자리와 이어진 배경만 지우고, 캐릭터 안쪽의 같은 색은 남겨요.</span></div>
     <label class="rng"><span>허용 범위</span><input type="range" data-f="bkTol" min="0" max="200" step="1"><output></output></label><label class="rng"><span>경계 부드럽게</span><input type="range" data-f="bkSoft" min="0" max="120" step="1"><output></output></label>
     <div class="sub">사진 편집</div>
     <label class="rng"><span>확대 · 축소</span><input type="range" data-f="bZoom" min="0.3" max="3" step="0.01"><output></output></label><label class="rng"><span>회전</span><input type="range" data-f="bRot" min="-180" max="180" step="1"><output></output></label><label class="rng"><span>좌 · 우</span><input type="range" data-f="bX" min="-800" max="800" step="1"><output></output></label><label class="rng"><span>위 · 아래</span><input type="range" data-f="bY" min="-800" max="800" step="1"><output></output></label>
@@ -905,7 +906,7 @@ const COLS=['새벽','아침','오전','오후','저녁','심야'],TROWS=['평�
 const NF={ticket:'serif',cyber:'orbit',romance:'modern'};const TF={ticket:'def',cyber:'def',romance:'def'},BF={ticket:'def',cyber:'def',romance:'def'};
 const ACCD={cyber:'#7B7BFF',romance:'#E0313B'};let roFirst=true;
 const escBio=()=>esc(String(S.bio||'').replace(/\n{3,}/g,'\n\n').trim()).replace(/\n/g,'<br>');
-const S={h5z:1,h5x:0,h5y:0,pal1:'#C8333B',pal2:'#E9D9C4',pal3:'#2A2D34',h3z:1,h3x:0,h3y:0,h4z:1,h4x:0,h4y:0,h1z:1,h1x:0,h1y:0,h2z:1,h2x:0,h2y:0,imgTab:'main',sub:{mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0},design:'ticket',acc:'#7B7BFF',tint:'ink',theme:'silver',ori:'por',cpr:'1',mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0,
+const S={h5z:1,h5x:0,h5y:0,pal1:'#C8333B',pal2:'#E9D9C4',pal3:'#2A2D34',h3z:1,h3x:0,h3y:0,h4z:1,h4x:0,h4y:0,h1z:1,h1x:0,h1y:0,h2z:1,h2x:0,h2y:0,imgTab:'main',sub:{mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bkFl:'out',bZoom:1,bRot:0,bX:0,bY:0},design:'ticket',acc:'#7B7BFF',tint:'ink',theme:'silver',ori:'por',cpr:'1',mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bkFl:'out',bZoom:1,bRot:0,bX:0,bY:0,
  name:'Nick Name',title:'칭호입력',handle:'@x_for_ff14',nick:'Nick Name',same:'1',
  bio:'한마디를 작성해 주세요.',
  dc:'한국 서버',srv:'모그리',race:'아우라',sex:'여',fc:'자유부대',fcTag:'약칭',gc:'쌍사당',rank:'대위',stat:'복귀자',mentor:['PvE','채집/제작'],
@@ -933,7 +934,7 @@ opt($('[data-f=race]'),RACES,S.race);opt($('[data-f=gc]'),GCS,S.gc);opt($('[data
 $('#jobPick').innerHTML=`<div><div class="g"><button type="button" class="all" data-all>ALL</button></div></div>`+JOBS.map(([r,k,,js])=>`<div><h6>${k}</h6><div class="g">${js.map(j=>`<button type="button" data-job="${j}"><img src="${ICONS[j].silver}" alt="">${JN[j]}</button>`).join('')}</div></div>`).join('');
 $('#ptg').innerHTML='<span></span>'+COLS.map(c=>`<span>${c}</span>`).join('')+TROWS.map((r,i)=>`<b>${r}</b>`+COLS.map((c,j)=>`<button type="button" data-p="${i},${j}" aria-label="${r} ${c}"></button>`).join('')).join('');
 function counts(){$$('[data-c]').forEach(c=>{const k=c.dataset.c;const f=$(`[data-f=${k}]`);c.textContent=`${String(S[k]||'').length} / ${f?f.maxLength:''}`})}
-const IK=["mode", "spCol", "spRng", "br", "ct", "sat", "hueR", "dot", "bloom", "caI", "grn", "op", "bkOn", "bkCol", "bkTol", "bkSoft", "bZoom", "bRot", "bX", "bY"];
+const IK=["mode", "spCol", "spRng", "br", "ct", "sat", "hueR", "dot", "bloom", "caI", "grn", "op", "bkOn", "bkCol", "bkTol", "bkSoft", "bkFl", "bZoom", "bRot", "bX", "bY"];
 const tgt=()=>S.imgTab==='sub'?S.sub:S;
 const val=k=>k==='nf'?NF[S.design]:k==='tf'?TF[S.design]:k==='bf'?BF[S.design]:IK.includes(k)?tgt()[k]:S[k];
 function syncForm(){
@@ -966,7 +967,7 @@ document.addEventListener('click',e=>{
   if(g){const k=g.dataset.ch;if(k==='nf'){NF[S.design]=b.dataset.v;syncForm();render();return}if(k==='tf'||k==='bf'){(k==='tf'?TF:BF)[S.design]=b.dataset.v;syncForm();render();return}
     if(k==='design'){if(ACCD[S.design])ACCD[S.design]=S.acc;const nd=b.dataset.v;if(ACCD[nd])S.acc=ACCD[nd];if(nd==='romance'&&roFirst){roFirst=false;if(S.mode==='mono')S.mode='color';if(S.sub.mode==='mono')S.sub.mode='color';setTimeout(roSample,0)}else setTimeout(()=>smpSwap(nd),0)}if(IK.includes(k))tgt()[k]=b.dataset.v;else S[k]=b.dataset.v;syncForm();
     if(k==='imgTab'){drawPick($('#bPick'),S.imgTab==='sub'?SUB.src:IMG.bg);if(!(S.imgTab==='sub'?SUB.src:IMG.bg)){const c=$('#bPick');c.width=c.height=10}return}
-    if(['mode','bkOn'].includes(k))procD();else if(['theme','design','tint','acc'].includes(k)&&(IMG.bg||SUB.src))proc();else render()}
+    if(['mode','bkOn','bkFl'].includes(k))procD();else if(['theme','design','tint','acc'].includes(k)&&(IMG.bg||SUB.src))proc();else render()}
   else if(m){const a=S[m.dataset.mc],v=b.dataset.v;a.includes(v)?a.splice(a.indexOf(v),1):a.push(v);syncForm();render()}
   else if(b.hasAttribute('data-all')){S.jobs=S.jobs.length===Object.keys(JN).length?[]:Object.keys(JN);syncForm();render()}
   else if(b.dataset.job){const j=b.dataset.job,a=S.jobs;a.includes(j)?a.splice(a.indexOf(j),1):a.push(j);syncForm();render()}
@@ -984,14 +985,18 @@ const PLK2=['h5z','h5x','h5y','h3z','h3x','h3y','h4z','h4x','h4y','h1z','h1x','h
 const FXK=['acc','spCol','spRng','br','ct','sat','hueR','dot','bloom','caI','grn','bkCol','bkTol','bkSoft'],PLK=['op','bZoom','bRot','bX','bY'];
 const rgb=h=>{h=h.replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
 
-function key(d,hex,tol,soft){const p=d.data,K=rgb(hex);for(let i=0;i<p.length;i+=4){const dr=p[i]-K[0],dg=p[i+1]-K[1],db=p[i+2]-K[2],dist=Math.sqrt(dr*dr+dg*dg+db*db);
- const a=dist<=tol?0:dist<tol+soft?(dist-tol)/Math.max(1,soft):1;p[i+3]=p[i+3]*a}}
+function key(d,hex,tol,soft,fl){const p=d.data,K=rgb(hex),w=d.width,h=d.height,N=w*h,lim=+tol+ +soft,D=new Float32Array(N);
+ for(let i=0;i<N;i++){const dr=p[i*4]-K[0],dg=p[i*4+1]-K[1],db=p[i*4+2]-K[2];D[i]=p[i*4+3]<8?0:Math.sqrt(dr*dr+dg*dg+db*db)}
+ let R=null;if(fl){R=new Uint8Array(N);const q=new Int32Array(N);let qh=0,qt=0;const push=i=>{if(!R[i]&&D[i]<=lim){R[i]=1;q[qt++]=i}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+  while(qh<qt){const i=q[qh++],x=i%w;if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<N-w)push(i+w)}}
+ for(let i=0;i<N;i++){if(R&&!R[i])continue;const dist=D[i],a=dist<=tol?0:dist<lim?(dist-tol)/Math.max(1,soft):1;p[i*4+3]=p[i*4+3]*a}}
 function drawPick(cv,src){if(!src)return;const k=Math.min(1,600/Math.max(src.width,src.height));cv.width=Math.round(src.width*k);cv.height=Math.round(src.height*k);cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height)}
 function fxRun(src,useKey,mxs,cfg){const C=cfg||S;
  const k=Math.min(1,(mxs||1500)/Math.max(src.width,src.height)),w=Math.round(src.width*k),h=Math.round(src.height*k),N=w*h;
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,0,0,w,h);
  let K=useKey&&C.bkOn==='on';
- const d=x.getImageData(0,0,w,h),p=d.data;if(K)key(d,C.bkCol,C.bkTol,C.bkSoft);
+ const d=x.getImageData(0,0,w,h),p=d.data;if(K)key(d,C.bkCol,C.bkTol,C.bkSoft,C.bkFl!=='all');
  if(+C.sat||+C.hueR){const sv=1+(+C.sat||0)/100,a=(+C.hueR||0)*Math.PI/180,C=Math.cos(a),Sn=Math.sin(a),lr=.213,lg=.715,lb=.072;
   const H=[lr+C*(1-lr)-Sn*lr,lg-C*lg-Sn*lg,lb-C*lb+Sn*(1-lb),lr-C*lr+Sn*.143,lg+C*(1-lg)+Sn*.14,lb-C*lb-Sn*.283,lr-C*lr-Sn*(1-lr),lg-C*lg+Sn*lg,lb+C*(1-lb)+Sn*lb];
   for(let i=0;i<N*4;i+=4){const r=p[i],gg=p[i+1],b=p[i+2];let R2=H[0]*r+H[1]*gg+H[2]*b,G2=H[3]*r+H[4]*gg+H[5]*b,B2=H[6]*r+H[7]*gg+H[8]*b;const L=lr*R2+lg*G2+lb*B2;
