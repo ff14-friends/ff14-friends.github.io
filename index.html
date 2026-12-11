@@ -743,6 +743,10 @@ fieldset.ft-off{display:none}
 .rng-n:focus{outline:none;border-color:var(--gg);box-shadow:0 0 10px rgba(200,205,212,.18)}
 .stk-ang{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:20;padding:4px 10px;border-radius:2px;background:rgba(10,11,12,.85);color:#eef0f3;font:600 12px 'Noto Sans KR',sans-serif;pointer-events:none;border:1px solid rgba(200,205,212,.4)}
 .stk-ang[hidden]{display:none}
+/* 이름 색수차 */
+.card.nca-1 :is(.nm h1,.md-nm h1,.cx-stack>b:not(.ol)){text-shadow:-.028em 0 0 rgba(255,40,90,.72),.028em 0 0 rgba(0,215,255,.72),0 0 14px var(--pa)!important}
+.card.nca-2 :is(.nm h1,.md-nm h1,.cx-stack>b:not(.ol)){text-shadow:-.06em 0 0 rgba(255,40,90,.78),.06em 0 0 rgba(0,215,255,.78),0 0 14px var(--pa)!important}
+.card.cy.nca-1 .cx-stack>b:not(.ol),.card.cy.nca-2 .cx-stack>b:not(.ol){--pa:transparent}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -790,6 +794,7 @@ fieldset.ft-off{display:none}
     <div class="f"><span>카드 톤</span><div class="chips" data-ch="theme"><button data-v="silver">실버 · 라이트</button><button data-v="black">블랙 · 다크</button></div></div>
     <div data-d="cyber romance" class="f"><span>포인트 컬러 <small class="hint" style="display:inline">* 왼쪽 색 상자를 누르면 원하는 색으로 자유롭게 바꿀 수 있어요</small></span><div class="row2" style="grid-template-columns:auto minmax(0,1fr);align-items:center"><input type="color" data-f="acc" title="색 직접 고르기"><div class="chips" data-ch="acc"><button data-v="#7B7BFF">블루</button><button data-v="#E0313B">레드</button><button data-v="#B6FF3B">그린</button><button data-v="#FF3FA4">핑크</button><button data-v="#2EE6FF">시안</button><button data-v="#FF5A1F">오렌지</button><button data-v="#9B5CFF">퍼플</button><button data-v="#C9A45C">골드</button><button data-v="#111317">블랙</button></div></div></div>
     <div class="f"><span>이름 글꼴</span><div class="chips" data-ch="nf"><button data-v="goth">고딕 · 검은고딕</button><button data-v="serif">세리프 · 빛의 계승자</button><button data-v="orbit">오르빗 · 사이버</button><button data-v="modern">모던 · 인터</button></div></div>
+    <div class="f"><span>이름 색수차</span><div class="chips" data-ch="nca"><button data-v="0">끄기</button><button data-v="1">약하게</button><button data-v="2">강하게</button></div></div>
     <div class="f"><span>상단 타이틀 · 소제목 글꼴</span><div class="chips" data-ch="tf"><button data-v="def">디자인 기본</button><button data-v="heir">빛의 계승자</button><button data-v="serif">명조</button><button data-v="sans">고딕</button><button data-v="black">검은고딕</button><button data-v="orbit">오르빗</button><button data-v="mono">모노</button></div></div>
     <div class="f"><span>본문 글꼴</span><div class="chips" data-ch="bf"><button data-v="def">디자인 기본</button><button data-v="sans">고딕</button><button data-v="serif">명조</button><button data-v="heir">빛의 계승자</button><button data-v="mono">모노</button></div></div>
   </fieldset>
@@ -939,7 +944,7 @@ const COLS=['새벽','아침','오전','오후','저녁','심야'],TROWS=['평�
 const NF={ticket:'serif',cyber:'orbit',romance:'modern'};const TF={ticket:'def',cyber:'def',romance:'def'},BF={ticket:'def',cyber:'def',romance:'def'};
 const ACCD={cyber:'#7B7BFF',romance:'#E0313B'};let roFirst=true;
 const escBio=()=>esc(String(S.bio||'').replace(/\n{3,}/g,'\n\n').trim()).replace(/\n/g,'<br>');
-const S={h5z:1,h5x:0,h5y:0,pal1:'#C8333B',pal2:'#E9D9C4',pal3:'#2A2D34',h3z:1,h3x:0,h3y:0,h4z:1,h4x:0,h4y:0,h1z:1,h1x:0,h1y:0,h2z:1,h2x:0,h2y:0,imgTab:'main',sub:{mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bkFl:'out',bZoom:1,bRot:0,bX:0,bY:0},design:'ticket',acc:'#7B7BFF',tint:'ink',theme:'silver',ori:'por',cpr:'1',mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bkFl:'out',bZoom:1,bRot:0,bX:0,bY:0,
+const S={nca:'0',h5z:1,h5x:0,h5y:0,pal1:'#C8333B',pal2:'#E9D9C4',pal3:'#2A2D34',h3z:1,h3x:0,h3y:0,h4z:1,h4x:0,h4y:0,h1z:1,h1x:0,h1y:0,h2z:1,h2x:0,h2y:0,imgTab:'main',sub:{mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bkFl:'out',bZoom:1,bRot:0,bX:0,bY:0},design:'ticket',acc:'#7B7BFF',tint:'ink',theme:'silver',ori:'por',cpr:'1',mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bkFl:'out',bZoom:1,bRot:0,bX:0,bY:0,
  name:'Nick Name',title:'칭호입력',handle:'@x_for_ff14',nick:'Nick Name',same:'1',
  bio:'한마디를 작성해 주세요.',
  dc:'한국 서버',srv:'모그리',race:'아우라',sex:'여',fc:'자유부대',fcTag:'약칭',gc:'쌍사당',rank:'대위',stat:'복귀자',mentor:['PvE','채집/제작'],
@@ -1399,9 +1404,9 @@ function renderRoLan(){
 }
 
 function render(){saveLater();
-  if(S.design==='romance'){card.className=`card md ${S.ori}${S.theme==='black'?' dark':''} nf-${NF.romance} tf-${TF.romance} bf-${BF.romance}`;card.style.setProperty('--acc',S.acc);card.innerHTML=(S.ori==='por'?renderRoPor():renderRoLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
-  else if(S.design==='cyber'){card.className=`card cy ${S.ori}${S.theme==='black'?'':' light'} nf-${NF.cyber} tf-${TF.cyber} bf-${BF.cyber}`;card.style.setProperty('--acc',S.acc);card.innerHTML=(S.ori==='por'?renderCyPor():renderCyLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
-  else{card.className=`card ${S.ori}${S.theme==='black'?' black':''} nf-${NF.ticket} tf-${TF.ticket} bf-${BF.ticket}`;card.style.removeProperty('--acc');card.innerHTML=`<div class="noise"></div>`+(S.ori==='por'?renderPor():renderLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
+  if(S.design==='romance'){card.className=`card md ${S.ori}${S.theme==='black'?' dark':''} nf-${NF.romance} nca-${S.nca} tf-${TF.romance} bf-${BF.romance}`;card.style.setProperty('--acc',S.acc);card.innerHTML=(S.ori==='por'?renderRoPor():renderRoLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
+  else if(S.design==='cyber'){card.className=`card cy ${S.ori}${S.theme==='black'?'':' light'} nf-${NF.cyber} nca-${S.nca} tf-${TF.cyber} bf-${BF.cyber}`;card.style.setProperty('--acc',S.acc);card.innerHTML=(S.ori==='por'?renderCyPor():renderCyLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
+  else{card.className=`card ${S.ori}${S.theme==='black'?' black':''} nf-${NF.ticket} nca-${S.nca} tf-${TF.ticket} bf-${BF.ticket}`;card.style.removeProperty('--acc');card.innerHTML=`<div class="noise"></div>`+(S.ori==='por'?renderPor():renderLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
   /* 디스크 안 아이콘은 디스크 색의 반대 톤 */
   card.querySelectorAll('[data-after2]').forEach(e=>{const q=e.previousElementSibling&&[...card.querySelectorAll('.md-g')].find(g=>g.style.left==='800px');if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
   {const tb=card.querySelector('.tk-bot');if(tb){let m=0;card.querySelectorAll('.tk-info').forEach(e=>m=Math.max(m,e.offsetTop+e.offsetHeight));const d=Math.max(0,Math.min(56,m+24-(+tb.dataset.pf)));tb.style.transform=d?`translateY(${d}px)`:''}}
