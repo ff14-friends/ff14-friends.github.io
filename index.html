@@ -699,6 +699,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .ftabs button.on:before{display:none}
 fieldset.ft-off{display:none}
 @media(max-width:900px){.ftabs button{font-size:13px;min-height:46px}}
+.nbtn{display:flex;gap:8px;flex-wrap:wrap}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -724,7 +725,7 @@ fieldset.ft-off{display:none}
   <p>// 제작한 이미지는 <b>메인트, 트친소</b>등 <b>비상업적 사용만 가능하며 상업적 이용이 불가</b>합니다.</p>
   <p>// <b>레이아웃을 변경하지 않는 선</b>에서 그림이나 이미지를 추가, 폰트 변경 정도의 <b>2차 가공이 가능</b>합니다.</p>
   <p>// 카톡·트위터 등 앱 안에서 열면 저장이 안 돼요. <b>링크를 복사해 사파리·크롬에서 열어 주세요.</b></p></div>
-  <button type="button" class="ghost" id="guideBtn">? 사용 가이드</button></div>
+  <div class="nbtn"><button type="button" class="ghost" id="guideBtn">? 사용 가이드</button><button type="button" class="ghost" id="resetAll">입력 초기화</button></div></div>
 
 <main class="app">
 <div class="rcol" id="rcol">
@@ -954,8 +955,8 @@ document.addEventListener('click',e=>{
   else if(b.dataset.p){const[i,j]=b.dataset.p.split(',');S.pt[i][j]=S.pt[i][j]?0:1;syncForm();render()}
   else if(b.closest('#oriC')){S.ori=b.dataset.v;syncForm();fit();render()}
 });
-$('#upBg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const T=tgt();if(S.imgTab==='sub'){SUB.src=im;SMP.s=false}else{IMG.bg=im;SMP.m=false}T.bX=T.bY=0;T.bRot=0;T.bZoom=1;drawPick($('#bPick'),im);syncForm();procD()};im.src=URL.createObjectURL(f);e.target.value=''});
-$('#rmImg').onclick=()=>{if(S.imgTab==='sub'){SUB.src=null;SUB.url=null;SMP.s=false}else{IMG.bg=null;P.url=null;SMP.m=false}const c=$('#bPick');c.width=c.height=10;render()};
+$('#upBg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;DBp(S.imgTab==='sub'?'sub':'main',f);const im=new Image();im.onload=()=>{const T=tgt();if(S.imgTab==='sub'){SUB.src=im;SMP.s=false}else{IMG.bg=im;SMP.m=false}T.bX=T.bY=0;T.bRot=0;T.bZoom=1;drawPick($('#bPick'),im);syncForm();procD()};im.src=URL.createObjectURL(f);e.target.value=''});
+$('#rmImg').onclick=()=>{DBd(S.imgTab==='sub'?'sub':'main');if(S.imgTab==='sub'){SUB.src=null;SUB.url=null;SMP.s=false}else{IMG.bg=null;P.url=null;SMP.m=false}const c=$('#bPick');c.width=c.height=10;render()};
 $('#bPick').addEventListener('click',e=>{const cv=e.currentTarget;if(cv.width<20)return;const b=cv.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*cv.width),y=Math.floor((e.clientY-b.top)/b.height*cv.height),d=cv.getContext('2d').getImageData(x,y,1,1).data;tgt().bkCol='#'+[d[0],d[1],d[2]].map(v=>v.toString(16).padStart(2,'0')).join('');tgt().bkOn='on';syncForm();procD()});
 $('#resetB').onclick=()=>{const T=tgt();T.bZoom=1;T.bRot=0;T.bX=0;T.bY=0;syncForm();render()};
 
@@ -1270,8 +1271,8 @@ const roCred=(x,y,w)=>`<div class="ab md-cred" style="left:${x}px;top:${y}px;wid
 
 /* ---- 두상 칸 (MODERN) ---- */
 const HD={1:null,2:null,3:null,4:null,5:null};
-[1,2,3,4,5].forEach(i=>{$('#upH'+i).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{HD[i]=im;S['h'+i+'z']=1;S['h'+i+'x']=0;S['h'+i+'y']=0;syncForm();render()};im.src=URL.createObjectURL(f);e.target.value=''})});
-document.querySelectorAll('[data-rmh]').forEach(b=>b.onclick=()=>{HD[b.dataset.rmh]=null;render()});
+[1,2,3,4,5].forEach(i=>{$('#upH'+i).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;DBp('h'+i,f);const im=new Image();im.onload=()=>{HD[i]=im;S['h'+i+'z']=1;S['h'+i+'x']=0;S['h'+i+'y']=0;syncForm();render()};im.src=URL.createObjectURL(f);e.target.value=''})});
+document.querySelectorAll('[data-rmh]').forEach(b=>b.onclick=()=>{HD[b.dataset.rmh]=null;DBd('h'+b.dataset.rmh);render()});
 function mdImg(i,w,h,cls){
   let inner;const im=HD[i];
   if(im){const k=Math.max(w/im.width,h/im.height)*S['h'+i+'z'],iw=im.width*k,ih=im.height*k;inner=`<img src="${im.src}" alt="" style="width:${iw}px;height:${ih}px;left:${(w-iw)/2+S['h'+i+'x']/100*iw}px;top:${(h-ih)/2+S['h'+i+'y']/100*ih}px">`}
@@ -1334,7 +1335,7 @@ function renderRoLan(){
   roCred(980,876,572);
 }
 
-function render(){
+function render(){saveLater();
   if(S.design==='romance'){card.className=`card md ${S.ori}${S.theme==='black'?' dark':''} nf-${NF.romance}`;card.style.setProperty('--acc',S.acc);card.innerHTML=(S.ori==='por'?renderRoPor():renderRoLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
   else if(S.design==='cyber'){card.className=`card cy ${S.ori}${S.theme==='black'?'':' light'} nf-${NF.cyber}`;card.style.setProperty('--acc',S.acc);card.innerHTML=(S.ori==='por'?renderCyPor():renderCyLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
   else{card.className=`card ${S.ori}${S.theme==='black'?' black':''} nf-${NF.ticket}`;card.style.removeProperty('--acc');card.innerHTML=`<div class="noise"></div>`+(S.ori==='por'?renderPor():renderLan()).replace('<!--STK-->',stkHTML(false))+stkHTML(true)}
@@ -1448,7 +1449,34 @@ $('#ckView').addEventListener('click',e=>{if(!CK.src)return;const v=e.currentTar
 $('#ckAdd').onclick=()=>{if(!CK.out)return;stkAdd(CK.out.toDataURL('image/png'),CK.out.width,CK.out.height);CK.src=CK.out=null;$('#ckBox').hidden=true};
 $('#ckX').onclick=()=>{CK.src=CK.out=null;$('#ckBox').hidden=true};
 
-syncForm();fit();stkSync();render();
+
+/* ---- 저장: 입력값은 localStorage, 이미지는 IndexedDB (이 브라우저에만) ---- */
+const DB=(()=>{let pr;const op=()=>pr||(pr=new Promise((res,rej)=>{const r=indexedDB.open('ff14-maker',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=(m,fn)=>op().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',m),q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+ return{get:k=>tx('readonly',st=>st.get(k)),set:(k,v)=>tx('readwrite',st=>st.put(v,k)),del:k=>tx('readwrite',st=>st.delete(k)),clear:()=>tx('readwrite',st=>st.clear())}})();
+function DBp(k,v){try{DB.set(k,v).catch(()=>{})}catch(e){}}
+function DBd(k){try{DB.del(k).catch(()=>{})}catch(e){}}
+let svT=0,restoring=true;
+function saveLater(){if(restoring)return;clearTimeout(svT);svT=setTimeout(()=>{try{
+ const o=JSON.parse(JSON.stringify(S));
+ if(typeof SMP!=='undefined'){if(SMP.m&&IMG.bg===SMP.im&&SMP.pm)Object.assign(o,SMP.pm);if(SMP.s&&SUB.src===SMP.im&&SMP.ps)Object.assign(o.sub,SMP.ps)}
+ localStorage.setItem('ff14-s1',JSON.stringify({v:1,S:o,ACCD,NF}))}catch(e){}
+ try{DB.set('stk',JSON.stringify(STK.map(({id,...t})=>t))).catch(()=>{})}catch(e){}},500)}
+function restoreText(){try{const d=JSON.parse(localStorage.getItem('ff14-s1')||'null');if(!d||!d.S)return;
+ for(const k in d.S){if(!(k in S))continue;if(k==='sub')Object.assign(S.sub,d.S.sub);else S[k]=d.S[k]}
+ Object.assign(ACCD,d.ACCD||{});Object.assign(NF,d.NF||{})}catch(e){}}
+const blobImg=b=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(b)});
+async function restoreImgs(){let any=false;
+ try{const m=await DB.get('main');if(m){IMG.bg=await blobImg(m);any=true}}catch(e){}
+ try{const u=await DB.get('sub');if(u){SUB.src=await blobImg(u);any=true}}catch(e){}
+ for(const i of [1,2,3,4,5]){try{const h=await DB.get('h'+i);if(h)HD[i]=await blobImg(h)}catch(e){}}
+ try{const st=JSON.parse(await DB.get('stk')||'[]');if(Array.isArray(st)&&st.length){st.forEach(t=>STK.push({...t,id:++stkN}));stkSync()}}catch(e){}
+ const src=S.imgTab==='sub'?SUB.src:IMG.bg;if(src)drawPick($('#bPick'),src);
+ if(S.design==='romance'&&roFirst){roFirst=false;setTimeout(roSample,0)}
+ restoring=false;if(any)proc();else render()}
+$('#resetAll').onclick=()=>{if(!confirm('입력한 내용과 이미지를 모두 지우고 처음 상태로 되돌릴까요?'))return;try{localStorage.removeItem('ff14-s1')}catch(e){}restoring=true;const go=()=>location.reload();try{DB.clear().then(go,go)}catch(e){go()}};
+restoreText();
+syncForm();fit();stkSync();render();restoreImgs();
 document.fonts&&document.fonts.ready.then(render);
 document.fonts&&document.fonts.load("700 60px HeirofLight").then(render).catch(()=>{});
 
