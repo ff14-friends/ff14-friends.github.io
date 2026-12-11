@@ -771,7 +771,7 @@ fieldset.ft-off{display:none}
   </fieldset>
 
   <fieldset id="fs02" data-ft="img"><legend>02 이미지</legend>
-    <div class="chips imgtab" data-ch="imgTab"><button data-v="main">메인 이미지</button><button data-v="sub" id="subTabBtn">서브 이미지</button></div>
+    <div class="chips imgtab" data-ch="imgTab" data-d="cyber romance"><button data-v="main">메인 이미지</button><button data-v="sub" id="subTabBtn">서브 이미지</button></div>
     <p class="hint" data-tab="sub">CYBER 디자인에서 쓰여요. 세로는 오른쪽 아래 확대 창(비우면 메인 이미지를 확대해서 채움), 가로는 왼쪽 정보 패널의 배경(비우면 포인트 컬러 단색)에 들어가요. MODERN에서는 메인 캐릭터 뒤 큰 배경 패널에 들어가요(비우면 빈 패널).</p>
     <div class="f"><span id="upLbl">메인 캐릭터 이미지</span><span class="hint" data-d="romance">MODERN은 배경을 지운 전신 PNG를 넣어 주세요. 발끝이 큰 이미지 패널 아래쪽에 맞춰져요.</span><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upBg"><button type="button" class="ghost" id="rmImg">빼기</button></div></div>
     <div class="f"><span>효과</span><div class="chips" data-ch="mode"><button data-v="mono">흑백</button><button data-v="film">필름 글로우</button><button data-v="splash">포인트 컬러</button><button data-v="dot">하프톤</button><button data-v="dither">디더</button><button data-v="color">원본</button></div></div>
@@ -926,6 +926,7 @@ function syncForm(){
   $$('[data-job]').forEach(b=>b.classList.toggle('on',S.jobs.includes(b.dataset.job)));
   $$('#oriC button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.ori));
   $$('.rng output').forEach(o=>{const i=o.parentNode.querySelector('input');o.textContent=val(i.dataset.f)});
+  if(S.design==='ticket'&&S.imgTab==='sub'){S.imgTab='main';const c=$('#bPick');if(IMG.bg)drawPick(c,IMG.bg);else{c.width=c.height=10}}
   $$('[data-tab]').forEach(d=>d.hidden=d.dataset.tab!==S.imgTab);const isM=S.design==='romance';$('#subTabBtn').textContent=isM?'배경 이미지':'서브 이미지';$('#upLbl').textContent=S.imgTab==='sub'?(isM?'배경 이미지 (전신 뒤 패널)':'서브 이미지'):'메인 캐릭터 이미지';
   $$('[data-d]').forEach(d=>d.hidden=!d.dataset.d.split(' ').includes(S.design));
   $$('[data-show]').forEach(d=>d.hidden=!d.dataset.show.split(' ').includes(tgt().mode));
