@@ -796,7 +796,7 @@ fieldset.ft-off{display:none}
 
   <fieldset id="fs02" data-ft="img"><legend>02 이미지</legend>
     <div class="chips imgtab" data-ch="imgTab" data-d="cyber romance"><button data-v="main">메인 이미지</button><button data-v="sub" id="subTabBtn">서브 이미지</button></div>
-    <p class="hint" data-tab="sub">CYBER 디자인에서 쓰여요. 세로는 오른쪽 아래 확대 창(비우면 메인 이미지를 확대해서 채움), 가로는 왼쪽 정보 패널의 배경(비우면 포인트 컬러 단색)에 들어가요. MODERN에서는 메인 캐릭터 뒤 큰 배경 패널에 들어가요(비우면 빈 패널).</p>
+    <p class="hint" data-tab="sub">CYBER 디자인에서 쓰여요. 세로는 오른쪽 아래 확대 창(비우면 메인 이미지를 확대해서 채움), 가로는 정보 창들 오른쪽 뒤의 서브 이미지 창(비우면 메인 이미지를 확대해서 채움)에 들어가요. MODERN에서는 메인 캐릭터 뒤 큰 배경 패널에 들어가요(비우면 빈 패널).</p>
     <div class="f"><span id="upLbl">메인 캐릭터 이미지</span><span class="hint" data-d="romance">MODERN은 배경을 지운 전신 PNG를 넣어 주세요. 발끝이 큰 이미지 패널 아래쪽에 맞춰져요.</span><div class="row2" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><input type="file" accept="image/*" id="upBg"><button type="button" class="ghost" id="rmImg">빼기</button></div></div>
     <div class="f"><span>효과</span><div class="chips" data-ch="mode"><button data-v="mono">흑백</button><button data-v="film">필름 글로우</button><button data-v="splash">포인트 컬러</button><button data-v="dot">하프톤</button><button data-v="dither">디더</button><button data-v="color">원본</button></div></div>
     <div data-show="splash"><div class="f"><span>남길 색 (이 색만 컬러로, 나머지는 흑백)</span><input type="color" data-f="spCol"></div><label class="rng"><span>색 범위</span><input type="range" data-f="spRng" min="5" max="90" step="1"><output></output></label></div>
@@ -1288,7 +1288,7 @@ const cl2=(k,x,y,w,h,c)=>`<i class="cm${c?' '+c:''}" style="--m:url(${CI[k][0]})
 const ignFs=(t,w)=>{const n=[...String(t||'-')].reduce((a,c)=>a+(/[ -~]/.test(c)?.62:1),0);return Math.max(12,Math.min(22,Math.floor(w/Math.max(1,n))))};
 function renderCyLan(){
   const ix=300,iw=1300,CW=690;
-  const bg=SUB.url?`<div class="cl-box-bg">${cySub(CW,900)}</div>`:`<div class="cl-box-bg solid"></div>`;
+  const bg=`<div class="cl-box-bg solid"></div>`;
   return `<div class="noise"></div>`+
   `<div class="cl-img cl-fadeL" style="left:${ix}px;top:0;width:${iw}px;height:900px">${cyImg(iw,900)||'<div class="ph0">CHARACTER IMAGE</div>'}<i class="scan"></i></div><!--STK-->`+
   cl2('L_no1_hi',617,179,155,153,'w')+cl2('L_sbar_acc',1334,831,241,25,'a')+cl2('L_glb_ink',1239,26,51,24,'')+cl2('L_cube_ink',1523,70,52,62,'')+cl2('L_nstar_acc',1535,139,28,25,'')+cl2('L_zig_ink',1575,190,25,246,'')+cl2('L_band_acc',161,733,1049,273,'a')+cl2('L_band_hi',161,733,1049,273,'w')+cl2('L_clover_ink',1504,738,78,78,'')+cl2('L_tri_hi',1276,815,48,41,'w')+cl2('L_spk2_hi',1220,815,51,45,'w')+cl2('L_arw_hi',1104,854,102,34,'w')+cl2('L_xxx_hi',676,142,96,30,'w')+
@@ -1296,6 +1296,7 @@ function renderCyLan(){
   cl2('L_hudL_hi',20,222,180,628,'w')+cl2('L_hudR_hi',527,70,112,454,'w')+cl2('L_hudR_ink',527,70,112,454,'')+cl2('L_star_ink',1531,701,24,22,'')+cm('spark',593,107,8)+
   `<div class="ab cl-badges T" style="right:28px;top:26px"><span class="st"></span><b class="O">FINAL FANTASY XIV</b><span class="bx">${tno()}</span><span class="bx">${cyReg()}</span></div>`+
   `<div class="ab cl-stk" style="left:31px;top:19px;width:600px" data-nw="600">${cyStack(90)}</div>`+
+  cyFrame(560,420,300,330,'',cySub(300,330,2.3,.5,.3))+`<span class="ab cx-tag T" style="left:640px;top:436px">${SUB.url?'SUB.IMG':'ZOOM ×2.3'}</span>`+
   `<div class="ab cl-colw" style="left:30px;top:206px;width:268px">${cw('term','IN-GAME.NAME',`<p class="cl-ign O" style="font-size:${ignFs(S.nick,236)}px">${esc(S.nick)||'-'}</p>`)}${cw('app','MAIN.JOB',`${cyJobs(236,84)}`)}${cw('term','PROFILE.DAT',cyRows())}</div>`+
   `<div class="ab cl-colw" style="left:316px;top:206px;width:330px">${cw('tab','PLAY.TIME',cyTime())}${cw('dlg','PLAY.STYLE',`<div>${cyStyle()}</div><div style="margin-top:8px">${cyAbout()}</div>`)}</div>`+
   `<div class="ab cl-colw" style="left:316px;top:681px;width:330px">${cw('pop','ID.CARD',`<p class="cl-id"><span class="ttl O">${S.title?`${CHV}<b>${esc(S.title)}</b>${CHV.replace('class="chv"','class="chv r"')}`:''}</span><span class="bx T">${esc(S.handle)}</span></p><p class="cl-bio T">${escBio()}</p>`)}</div>`+
