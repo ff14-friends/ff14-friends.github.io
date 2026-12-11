@@ -795,7 +795,7 @@ fieldset.ft-off{display:none}
     <div class="f"><span>칭호</span><input type="text" data-f="title" maxlength="18"></div>
     <div class="row2"><div class="f"><span>트위터 아이디</span><input type="text" data-f="handle" maxlength="16"></div><div class="f"><span>인게임 닉네임</span><input type="text" data-f="nick" maxlength="21"></div></div>
     <div class="f"><span>이름 표기</span><div class="chips" data-ch="same"><button data-v="1">인게임 닉네임과 동일</button><button data-v="0">인게임 닉네임과 다름</button></div></div>
-    <div class="f"><span>한마디 (티켓 아래쪽 문단)</span><textarea data-f="bio" maxlength="90"></textarea><span class="cnt" data-c="bio"></span></div>
+    <div class="f"><span>한마디 (티켓 아래쪽 문단) <small class="hint" style="display:inline">* Enter로 줄을 나눌 수 있어요</small></span><textarea data-f="bio" maxlength="90"></textarea><span class="cnt" data-c="bio"></span></div>
     <div class="row2">
       <div class="f"><span>서버 지역</span><select data-f="dc" id="dcSel"></select></div>
       <div class="f"><span>서버</span><select data-f="srv" id="srvSel"></select></div>
@@ -886,6 +886,7 @@ const COLS=['새벽','아침','오전','오후','저녁','심야'],TROWS=['평�
 
 const NF={ticket:'serif',cyber:'orbit',romance:'modern'};
 const ACCD={cyber:'#7B7BFF',romance:'#E0313B'};let roFirst=true;
+const escBio=()=>esc(String(S.bio||'').replace(/\n{3,}/g,'\n\n').trim()).replace(/\n/g,'<br>');
 const S={h5z:1,h5x:0,h5y:0,pal1:'#C8333B',pal2:'#E9D9C4',pal3:'#2A2D34',h3z:1,h3x:0,h3y:0,h4z:1,h4x:0,h4y:0,h1z:1,h1x:0,h1y:0,h2z:1,h2x:0,h2y:0,imgTab:'main',sub:{mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0},design:'ticket',acc:'#7B7BFF',tint:'ink',theme:'silver',ori:'por',cpr:'1',mode:'mono',spCol:'#4C8DFF',spRng:28,br:6,ct:18,sat:0,hueR:0,dot:9,bloom:0,caI:0,grn:0,op:1,bkOn:'off',bkCol:'#ffffff',bkTol:40,bkSoft:25,bZoom:1,bRot:0,bX:0,bY:0,
  name:'Nick Name',title:'칭호입력',handle:'@x_for_ff14',nick:'Nick Name',same:'1',
  bio:'한마디를 작성해 주세요.',
@@ -1090,7 +1091,7 @@ function renderPor(){
   <div class="ab nm" style="left:${L+P}px;top:${T+512}px;height:148px;width:${W-P*2}px" data-nw="${W-P*2}">${nameHTML()}</div>
   <div class="ab" style="left:${L+P}px;top:${pf1+34}px;width:500px;display:grid;gap:16px">${rows()}${styleHTML()}${aboutHTML()}</div>
   <div class="ab" style="left:${L+W-P-290}px;top:${pf1+30}px;width:290px;display:grid;gap:16px">${jobHTML(290,210,S.theme==='black'?'silver':'black')}${timeHTML()}</div>
-  <div class="ab" style="left:${L+64}px;top:${pf2+22}px;width:${W-128-290-28}px"><p class="bio">${esc(S.bio)}</p></div>
+  <div class="ab" style="left:${L+64}px;top:${pf2+22}px;width:${W-128-290-28}px"><p class="bio">${escBio()}</p></div>
   <div class="ab" style="left:${L+W-64-290}px;top:${pf2+16}px;width:290px;text-align:right"><div class="bcn"><span>${esc(S.handle)}</span><span>${tno()}</span></div><span class="cred">made by @T0KK1_OuO${S.cpr==='1'?' · © SQUARE ENIX':''}</span></div>
   <div class="ab" style="left:${L+150}px;top:${T+H-84}px;width:${W-300}px;display:flex;align-items:center;gap:14px">${mkIn('dm16',38,'margin:0;flex:none')}<div style="flex:1">${orn(`<span class="nice">Warrior of Light</span>`)}</div>${mkIn('dm16',38,'margin:0;flex:none')}</div>`;
 }
@@ -1103,7 +1104,7 @@ function renderLan(){
   <i class="hole s" style="left:${pfR}px;top:${ly}px"></i><i class="hole s" style="left:${pfR}px;top:${ly+lh}px"></i><i class="perfV" style="top:${ly+30}px;height:${lh-60}px;left:${pfR-2}px"></i>
   ${winHTML(lx,ly+10,lw,570)}<!--STK-->${gothicFrame(lx,ly,lw,lh,84,18)}${gothicFrame(rx,ly,rw,lh,84,18)}${[[lx,ly],[lx+lw,ly],[lx,ly+lh],[lx+lw,ly+lh],[rx,ly],[rx+rw,ly],[rx,ly+lh],[rx+rw,ly+lh],[lx,pfL],[lx+lw,pfL],[pfR,ly],[pfR,ly+lh]].map(([a,b])=>`<i class="hole s" style="left:${a}px;top:${b}px"></i>`).join('')}
   <div class="ab nm" style="left:${lx+P}px;top:${ly+440}px;height:108px;width:${lw-P*2}px" data-nw="${lw-P*2}">${nameHTML()}</div>
-  <div class="ab" style="left:${lx+P}px;top:${pfL+24}px;width:${lw-P*2}px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:end"><p class="bio" style="font-size:13.5px">${esc(S.bio)}</p><div><div class="bcn" style="font-size:11px;letter-spacing:.08em"><span>${tno()}</span></div></div></div>
+  <div class="ab" style="left:${lx+P}px;top:${pfL+24}px;width:${lw-P*2}px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:end"><p class="bio" style="font-size:13.5px">${escBio()}</p><div><div class="bcn" style="font-size:11px;letter-spacing:.08em"><span>${tno()}</span></div></div></div>
   <div class="ab" style="left:${rx+66}px;top:${ly+52}px;width:${pfR-rx-96}px"><div class="hd"><span class="H" style="font-size:33px">FINAL FANTASY XIV</span><span class="M" style="font-size:13px">${esc(S.handle)}</span></div><div class="sub-hd M" style="font-size:12px;letter-spacing:.14em"><span>${esc(S.nick)}</span><span>·</span><span>${esc(S.srv)}</span><span>${esc(S.race)}</span><span>·</span><span>${esc(S.dc==='한국 서버'?'KOREA':S.dc.toUpperCase())}</span></div></div>
   <div class="ab" style="left:${rx+P}px;top:${ly+138}px;width:${pfR-rx-P*2}px;display:grid;gap:14px">${rows()}${styleHTML()}${aboutHTML()}</div>
   <div class="ab" style="left:${pfR+26}px;top:${ly+60}px;width:${rx+rw-pfR-52}px;display:grid;gap:14px;justify-items:center">${jobHTML(rx+rw-pfR-52,220,S.theme==='black'?'silver':'black')}</div>
@@ -1143,7 +1144,7 @@ const cyName=()=>`<h1 class="O" data-fit data-fs="${S.ori==='por'?128:104}">${es
 const cyReg=()=>esc(S.dc==='한국 서버'?'KOREA':S.dc.toUpperCase());
 const cyHead=(x,y,w)=>`<div class="ab cy-hd" style="left:${x}px;top:${y}px;width:${w}px"><b class="O">FINAL FANTASY XIV</b><span class="T">ADVENTURER.FILE // ${tno()}</span><span class="T">${cyReg()}</span></div><i class="cy-rule" style="left:${x}px;top:${y+38}px;width:${w}px"></i>`;
 const cyLink=(x,y,w)=>`<div class="ab cy-link" style="left:${x}px;top:${y}px;width:${w}px">${cm('chevbar',0,8,Math.min(200,w*.28),'',1)}<span class="T">[ ${esc(S.handle)} ]</span>${cm('chevbar',w-Math.min(200,w*.28),8,Math.min(200,w*.28),'transform:scaleX(-1)',1)}</div>`;
-const cyBio=(x,y,w)=>`<div class="ab cy-bio" style="left:${x}px;top:${y}px;width:${w}px"><p class="T">${esc(S.bio)}</p></div>`;
+const cyBio=(x,y,w)=>`<div class="ab cy-bio" style="left:${x}px;top:${y}px;width:${w}px"><p class="T">${escBio()}</p></div>`;
 const cyCred=(x,y,w,al)=>`<div class="ab cy-cred T" style="left:${x}px;top:${y}px;width:${w}px;text-align:${al||'right'}">made by @T0KK1_OuO${S.cpr==='1'?' · © SQUARE ENIX':''}</div>`;
 
 /* ---- CYBER v2: 콜라주 레이아웃 ---- */
@@ -1208,7 +1209,7 @@ function renderCyPor(){
   cyBox(48,1086,330,292,'',`<p class="cy-lb T">PROFILE.DAT</p>${cyRows()}`)+
   cyBox(394,1086,330,292,'',`<div>${cyStyle()}</div><div style="margin-top:10px">${cyAbout()}</div>`)+
   cyBox(740,1086,292,292,'acc',`<p class="cy-lb T">MAIN.JOB</p>${cyJobs(260,100)}<div style="margin-top:8px">${cyTime()}</div>`)+
-  `<div class="ab cx-bio T" style="left:48px;top:1394px;width:620px">${esc(S.bio)}</div>`+
+  `<div class="ab cx-bio T" style="left:48px;top:1394px;width:620px">${escBio()}</div>`+
   cyCred(680,1396,352)+
   '';
 }
@@ -1235,7 +1236,7 @@ function renderCyLan(){
   `<div class="ab cl-stk" style="left:31px;top:19px;width:600px" data-nw="600">${cyStack(90)}</div>`+
   `<div class="ab cl-colw" style="left:30px;top:206px;width:268px">${cw('app','MAIN.JOB',`${cyJobs(236,84)}`)}${cw('term','PROFILE.DAT',cyRows())}</div>`+
   `<div class="ab cl-colw" style="left:316px;top:206px;width:330px">${cw('tab','PLAY.TIME',cyTime())}${cw('dlg','PLAY.STYLE',`<div>${cyStyle()}</div><div style="margin-top:8px">${cyAbout()}</div>`)}</div>`+
-  `<div class="ab cl-colw" style="left:316px;top:681px;width:330px">${cw('pop','ID.CARD',`<p class="cl-id"><span class="ttl O">${S.title?`${CHV}<b>${esc(S.title)}</b>${CHV.replace('class="chv"','class="chv r"')}`:''}</span><span class="bx T">${esc(S.handle)}</span></p><p class="cl-bio T">${esc(S.bio)}</p>`)}</div>`+
+  `<div class="ab cl-colw" style="left:316px;top:681px;width:330px">${cw('pop','ID.CARD',`<p class="cl-id"><span class="ttl O">${S.title?`${CHV}<b>${esc(S.title)}</b>${CHV.replace('class="chv"','class="chv r"')}`:''}</span><span class="bx T">${esc(S.handle)}</span></p><p class="cl-bio T">${escBio()}</p>`)}</div>`+
   cyCred(1000,872,572);
 }
 
@@ -1263,7 +1264,7 @@ function mdJobs(bw){const it=jobItems();if(!it.length)return `<p class="md-ja">-
 const mdName=(fs,w)=>`<div class="ab md-nm" style="width:${w}px" data-nw="${w}"><h1 data-rofs="${fs}">${esc(S.name)}</h1></div>`;
 const mdMeta=(x,y,w)=>`<div class="ab md-meta" style="left:${x}px;top:${y}px;width:${w}px"><div class="row"><span>FFXIV</span><span>${tno()}</span><span>${esc(S.nick)}</span><b>${cyReg()}</b></div></div>`;
 const mdPlayer=(x,y,w)=>`<div class="md-g md-pl" style="left:${x}px;top:${y}px;width:${w}px"><div class="top"><i class="cv"></i><div><small>This character</small><b>${S.title?`«· ${esc(S.title)} ·»`:'-'}</b><span>${esc(S.handle)}</span></div></div><div class="bar"><i style="width:${30+hash(S.nick)%50}%"></i></div><div class="ctl"><span>↺</span><span>⏮</span><b>❚❚</b><span>⏭</span><span>⇄</span></div></div>`;
-const mdDark=(x,y,w,h)=>`<div class="ab md-dk" style="left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}"><p class="s">${esc(S.bio)}</p><i class="dm">◇</i></div>`;
+const mdDark=(x,y,w,h)=>`<div class="ab md-dk" style="left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}"><p class="s">${escBio()}</p><i class="dm">◇</i></div>`;
 const mdArrows=(x,y)=>`<div class="ab md-arw" style="left:${x}px;top:${y}px">▶▶▶</div>`;
 const roCred=(x,y,w)=>`<div class="ab md-cred" style="left:${x}px;top:${y}px;width:${w}px">made by @T0KK1_OuO${S.cpr==='1'?' · © SQUARE ENIX':''}</div>`;
 
