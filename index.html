@@ -228,7 +228,7 @@ input[type=color]{width:52px;height:38px;border:1.5px solid var(--lnS);border-ra
 .cy-lb{margin:0 0 7px;font-size:13px;letter-spacing:.2em;color:var(--acc);display:flex;gap:10px;align-items:center}
 .cy-lb::after{content:"";flex:1;height:6px;background:repeating-linear-gradient(115deg,var(--ln) 0 2px,transparent 2px 7px)}
 .cy-pill{display:flex;flex-wrap:wrap;gap:6px}
-.cy-pill span{font:700 15px/1 'Noto Sans KR',sans-serif;padding:6px 14px 7px;border:1.5px solid var(--acc);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.cy-pill span{white-space:nowrap;flex:none;font:700 15px/1 'Noto Sans KR',sans-serif;padding:6px 14px 7px;border:1.5px solid var(--acc);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .cy-pill span.o{background:var(--acc);color:var(--bg)}
 .cy-pill span.x{opacity:.35;border-color:var(--ln)}
 .cy-ab{margin:0;display:grid;grid-template-columns:6.4em 1fr;gap:4px 10px;font-size:15px;line-height:1.45}
@@ -1170,7 +1170,7 @@ function renderLan(){
   ${winHTML(lx,ly+10,lw,570)}<!--STK-->${gothicFrame(lx,ly,lw,lh,84,18)}${gothicFrame(rx,ly,rw,lh,84,18)}${[[lx,ly],[lx+lw,ly],[lx,ly+lh],[lx+lw,ly+lh],[rx,ly],[rx+rw,ly],[rx,ly+lh],[rx+rw,ly+lh],[lx,pfL],[lx+lw,pfL],[pfR,ly],[pfR,ly+lh]].map(([a,b])=>`<i class="hole s" style="left:${a}px;top:${b}px"></i>`).join('')}
   <div class="ab nm" style="left:${lx+P}px;top:${ly+440}px;height:108px;width:${lw-P*2}px" data-nw="${lw-P*2}">${nameHTML()}</div>
   <div class="ab" style="left:${lx+P}px;top:${pfL+24}px;width:${lw-P*2}px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:end"><p class="bio" style="font-size:13.5px">${escBio()}</p><div><div class="bcn" style="font-size:11px;letter-spacing:.08em"><span>${tno()}</span></div></div></div>
-  <div class="ab" style="left:${rx+66}px;top:${ly+52}px;width:${pfR-rx-96}px"><div class="hd"><span class="H" style="font-size:33px">FINAL FANTASY XIV</span><span class="M" style="font-size:13px">${esc(S.handle)}</span></div><div class="sub-hd M" style="font-size:12px;letter-spacing:.14em"><span>${esc(S.nick)}</span><span>·</span><span>${esc(S.srv)}</span><span>${esc(S.race)}</span><span>·</span><span>${esc(S.dc==='한국 서버'?'KOREA':S.dc.toUpperCase())}</span></div></div>
+  <div class="ab" style="left:${rx+66}px;top:${ly+52}px;width:${pfR-rx-96}px"><div class="hd hd-fit"><span class="H" style="font-size:33px;flex:none">FINAL FANTASY XIV</span><span class="M" style="font-size:13px;min-width:0;white-space:nowrap">${esc(S.handle)}</span></div><div class="sub-hd M" style="font-size:12px;letter-spacing:.14em"><span>${esc(S.nick)}</span><span>·</span><span>${esc(S.srv)}</span><span>${esc(S.race)}</span><span>·</span><span>${esc(S.dc==='한국 서버'?'KOREA':S.dc.toUpperCase())}</span></div></div>
   <div class="ab" style="left:${rx+P}px;top:${ly+138}px;width:${pfR-rx-P*2}px;display:grid;gap:14px">${rows()}${styleHTML()}${aboutHTML()}</div>
   <div class="ab" style="left:${pfR+26}px;top:${ly+60}px;width:${rx+rw-pfR-52}px;display:grid;gap:14px;justify-items:center">${jobHTML(rx+rw-pfR-52,220,S.theme==='black'?'silver':'black')}</div>
   <div class="ab" style="left:${pfR+22}px;top:${ly+420}px;width:${rx+rw-pfR-44}px">${timeHTML()}</div>
@@ -1411,6 +1411,16 @@ function render(){saveLater();
   card.querySelectorAll('[data-after2]').forEach(e=>{const q=e.previousElementSibling&&[...card.querySelectorAll('.md-g')].find(g=>g.style.left==='800px');if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
   {const tb=card.querySelector('.tk-bot');if(tb){let m=0;card.querySelectorAll('.tk-info').forEach(e=>m=Math.max(m,e.offsetTop+e.offsetHeight));const d=Math.max(0,Math.min(56,m+24-(+tb.dataset.pf)));tb.style.transform=d?`translateY(${d}px)`:''}}
   card.querySelectorAll('[data-after]').forEach(e=>{let q=e.previousElementSibling;while(q&&!(q.classList.contains('md-g')&&q.style.left===e.style.left))q=q.previousElementSibling;if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
+
+  /* 넘치는 글자 자동 축소 */
+  const shrinkTxt=(root,over,min)=>{const els=[root,...root.querySelectorAll('*')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+    els.forEach(e=>{e.dataset.fz=parseFloat(getComputedStyle(e).fontSize)});
+    for(let f=.95;f>=(min||.68)&&over();f-=.05)els.forEach(e=>e.style.setProperty('font-size',(+e.dataset.fz*f).toFixed(2)+'px','important'))};
+  card.querySelectorAll('.cx-box').forEach(b=>{if(b.style.height)shrinkTxt(b,()=>b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)});
+  card.querySelectorAll('.cl-colw').forEach((c,i,all)=>{const nx=[...all].find(o=>o!==c&&o.style.left===c.style.left&&o.offsetTop>c.offsetTop);const lim=nx?nx.offsetTop-12:card.offsetHeight-40;
+    const tgt=[...c.querySelectorAll('.cw')].pop();if(tgt)shrinkTxt(tgt.querySelector('.cwc')||tgt,()=>c.offsetTop+c.offsetHeight>lim)});
+  card.querySelectorAll('.md-rows dd,.cy-rows dd,.ln dd').forEach(d=>{if(getComputedStyle(d).whiteSpace==='nowrap')shrinkTxt(d,()=>d.scrollWidth>d.clientWidth+1,.7)});
+  card.querySelectorAll('.hd-fit').forEach(h=>{const m=h.querySelector('.M');if(m)shrinkTxt(m,()=>h.scrollWidth>h.clientWidth+1,.6)});
   card.querySelectorAll('[data-after3l]').forEach(e=>{const q=[...card.querySelectorAll('.md-g')].filter(g=>g.style.left==='1150px').pop();if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
   card.querySelectorAll('[data-after3]').forEach(e=>{const q=[...card.querySelectorAll('.md-g')].filter(g=>g.style.left==='740px').pop();if(q)e.style.top=(q.offsetTop+q.offsetHeight+14)+'px'});
   card.querySelectorAll('[data-afterl]').forEach(e=>{let m=0;card.querySelectorAll('.md-g').forEach(g=>{if(['40px','256px'].includes(g.style.left))m=Math.max(m,g.offsetTop+g.offsetHeight)});e.style.top=(m+34)+'px'});
@@ -1421,6 +1431,7 @@ function render(){saveLater();
   card.querySelectorAll('.cx-stack').forEach(st=>{const max=+st.parentNode.dataset.nw,fs=+st.dataset.fs;st.style.fontSize=fs+'px';if(st.scrollWidth>max)st.style.fontSize=Math.floor(fs*max/st.scrollWidth)+'px';else grow(st,fs,max,S.ori==='por'?1.45:1.12)});
   {const pf=card.querySelector('.cl-prof'),jb=pf&&pf.previousElementSibling;if(pf&&jb&&jb.classList.contains('cx-box'))pf.style.top=(jb.offsetTop+jb.offsetHeight+14)+'px'}
   {const pl=card.querySelector('.cx-plus'),st=card.querySelector('.cx-stack');if(pl&&st){const sx=st.parentNode.offsetLeft+st.offsetWidth;pl.style.display=sx>552?'none':''}}
+  card.querySelectorAll('[data-fit]').forEach(h=>{const t0=h.parentNode.querySelector('.ttl b');if(t0){t0.style.removeProperty('font-size');const tt0=t0.closest('.ttl'),cap=(+h.parentNode.dataset.nw)*(S.ori==='por'?.46:.5);if(tt0.offsetWidth>cap){const f=parseFloat(getComputedStyle(t0).fontSize);t0.style.setProperty('font-size',Math.max(13,Math.floor(f*cap/tt0.offsetWidth))+'px','important')}}});
   card.querySelectorAll('[data-fit]').forEach(h=>{const tt=h.parentNode.querySelector('.ttl'),max=+h.parentNode.dataset.nw-(tt?tt.offsetWidth+18:0),fs=+h.dataset.fs||(S.ori==='por'?132:96);h.style.fontSize=fs+'px';if(h.scrollWidth>max)h.style.fontSize=Math.floor(fs*max/h.scrollWidth)+'px';else grow(h,fs,max,1.6);if(tt&&!h.closest('.cy-nm'))tt.style.marginBottom=Math.round(parseFloat(h.style.fontSize)*.2)+'px'});
   /* 글꼴마다 다른 기준선을 같은 자리로 맞춤 */
   const blOf=(el)=>{const m=document.createElement('i');m.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.appendChild(m);const r=m.getBoundingClientRect().top-el.getBoundingClientRect().top;m.remove();return r/(card.getBoundingClientRect().width/card.offsetWidth)};
