@@ -950,7 +950,7 @@ fieldset.ft-off{display:none}
      </div>
     </div>
     <div class="bgm-row"><span class="bgm-tm" id="bgmC">0:00</span><div class="bgm-bar" id="bgmW" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bgmF"></i></div><span class="bgm-tm r" id="bgmD">-0:00</span></div>
-    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3.5L13 5.5v13l-4.5-4H5z" fill="currentColor"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.5" aria-label="볼륨"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="bgm-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3.5L13 5.5v13l-4.5-4H5z" fill="currentColor"/></svg><input type="range" id="bgmV" min="0" max="1" step="0.01" value="0.3" aria-label="볼륨"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h3.5L11 5.5v13l-4.5-4H3z" fill="currentColor"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
    </div>
    <ol class="bgm-pl" id="bgmL" hidden></ol>
   </div>
@@ -1653,9 +1653,9 @@ $$('.rng').forEach(l=>{const r=l.querySelector('input[type=range]');if(!r)return
 /* ---- 퀘스트 팝업 (가이드보다 먼저) ---- */
 {const qw=$('#qw');const today=new Date().toISOString().slice(0,10);let shown=null;try{shown=localStorage.getItem('ff14-quest')}catch(e){}
  {const[u]=OI.corner,im=new Image();im.onload=()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0,n,n);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#f6e2a8');g.addColorStop(.5,'#c9a15c');g.addColorStop(1,'#7b5a2c');x.fillStyle=g;x.fillRect(0,0,n,n);qw.style.setProperty('--qc',`url(${c.toDataURL()}) center/100% 100% no-repeat`)};im.src=u}
- const close=()=>{if(qw.hidden)return;qw.hidden=true;try{localStorage.setItem('ff14-quest',today)}catch(e){}window.guideIfNew&&window.guideIfNew()};
- const qSnd=new Audio('assets/quest_accept.mp3');qSnd.preload='auto';
- $('#qwOk').addEventListener('click',()=>{try{qSnd.currentTime=0;qSnd.play().catch(()=>{})}catch(e){}setTimeout(close,50)});
+ let accepted=false;const close=()=>{if(qw.hidden)return;qw.hidden=true;if(!accepted)setTimeout(()=>window.bgmStart&&window.bgmStart(),0);try{localStorage.setItem('ff14-quest',today)}catch(e){}window.guideIfNew&&window.guideIfNew()};
+ const qSnd=new Audio('assets/quest_accept.mp3');qSnd.preload='auto';const bgmGo=()=>window.bgmStart&&window.bgmStart();
+ $('#qwOk').addEventListener('click',()=>{accepted=true;let done=false;const go=()=>{if(done)return;done=true;bgmGo()};try{qSnd.currentTime=0;qSnd.onended=go;qSnd.play().catch(go);setTimeout(go,6000)}catch(e){go()}setTimeout(close,50)});
  qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});
  addEventListener('keydown',e=>{if(!qw.hidden&&e.key==='Escape')close()});
  if(shown!==today){setTimeout(()=>{qw.hidden=false;$('#qwOk').focus({preventScroll:true})},500)}else setTimeout(()=>window.guideIfNew&&window.guideIfNew(),0)}
@@ -1730,8 +1730,9 @@ document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').h
 /* ===== BGM (YouTube) ===== */
 (()=>{const $=s=>document.querySelector(s),VID='wRmXuN53ggw',T=[{"n": "A Scion’s Journey", "s": 0}, {"n": "The Light’s Burden, Old Sharlayan Theme", "s": 149}, {"n": "Baldesion Annex", "s": 405}, {"n": "Radz-at-Han", "s": 519}, {"n": "Labyrinthos Night Theme", "s": 719}, {"n": "Heartbloom", "s": 913}, {"n": "Garlemald Anthem", "s": 1042}, {"n": "Garlemald Night Theme", "s": 1148}, {"n": "Mare Lamentorum", "s": 1349}, {"n": "Loporrits Bestways Burrow", "s": 1509}, {"n": "Elpis Day Theme", "s": 1600}, {"n": "Elpis Night Theme", "s": 1769}, {"n": "Hopeful Dynamis", "s": 1988}, {"n": "Song of Oblivion", "s": 2117}, {"n": "Ultima Thule, Close in the Distance", "s": 2227}, {"n": "At World’s End", "s": 2430}, {"n": "Coming Home", "s": 2590}],box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
  const f=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
- let P=null,ready=false,cur=Math.floor(Math.random()*T.length),sh=true,lp=true,played=false,seen=true,state=-1,jump=0,vol=.5,dur=0;
- try{const v=parseFloat(localStorage.getItem('ff14-bgm-v'));if(v>=0&&v<=1)vol=v}catch(e){}$('#bgmV').value=vol;
+ let P=null,ready=false,cur=Math.floor(Math.random()*T.length),sh=true,lp=true,played=false,seen=true,state=-1,jump=0,vol=.3,dur=0;
+ window.bgmHold=(()=>{try{return localStorage.getItem('ff14-quest')!==new Date().toISOString().slice(0,10)}catch(e){return false}})();
+ try{const v=parseFloat(localStorage.getItem('ff14-bgm-v2'));if(v>=0&&v<=1)vol=v}catch(e){}$('#bgmV').value=vol;
  const isOn=()=>state===1||state===3;
  const endOf=i=>i+1<T.length?T[i+1].s:(dur||T[i].s+180);
  const idxAt=t=>{let i=0;for(let k=0;k<T.length;k++)if(t>=T[k].s-.25)i=k;return i};
@@ -1749,7 +1750,7 @@ document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').h
  $('#bgmPv').onclick=()=>{const t=ready?P.getCurrentTime():0;if(t-T[cur].s>3){go(cur,!isOn());return}go(cur-1,!isOn()&&!played)};
  $('#bgmSh').onclick=e=>{sh=!sh;e.currentTarget.setAttribute('aria-pressed',sh)};
  $('#bgmLp').onclick=e=>{lp=!lp;e.currentTarget.setAttribute('aria-pressed',lp)};
- $('#bgmV').addEventListener('input',e=>{vol=+e.target.value;if(ready)P.setVolume(Math.round(vol*100));try{localStorage.setItem('ff14-bgm-v',vol)}catch(_){}});
+ $('#bgmV').addEventListener('input',e=>{vol=+e.target.value;if(ready)P.setVolume(Math.round(vol*100));try{localStorage.setItem('ff14-bgm-v2',vol)}catch(_){}});
  const seek=e=>{if(!ready)return;const r=W.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),s0=T[cur].s;jump=Date.now();P.seekTo(s0+k*(endOf(cur)-s0-.5),true);prog()};
  let sk=false;W.addEventListener('pointerdown',e=>{sk=true;W.setPointerCapture(e.pointerId);seek(e)});W.addEventListener('pointermove',e=>{if(sk)seek(e)});W.addEventListener('pointerup',()=>sk=false);W.addEventListener('pointercancel',()=>sk=false);
  W.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?5:e.key==='ArrowLeft'?-5:0;if(d&&ready){e.preventDefault();jump=Date.now();P.seekTo(Math.max(T[cur].s,P.getCurrentTime()+d),true)}});
@@ -1776,9 +1777,11 @@ document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').h
  const ask=$('#bgmAsk'),evs=['pointerdown','keydown','touchstart'];let pend=false,muted=false;
  const off=()=>evs.forEach(t=>removeEventListener(t,kick,true));
  function unmute(){if(!ready)return;P.unMute();P.setVolume(Math.round(vol*100));muted=false;ask.hidden=true}
- function kick(e){off();ask.hidden=true;if(!ready){pend=true;return}if(muted){unmute();if(!isOn())P.playVideo();played=true;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP'))skipPP=true;return}if(played)return;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv,#bgmYT'))return;played=true;P.playVideo()}
+ function kick(e){if(window.bgmHold)return;off();ask.hidden=true;if(!ready){pend=true;return}if(muted){unmute();if(!isOn())P.playVideo();played=true;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP'))skipPP=true;return}if(played)return;if(e&&e.target&&e.target.closest&&e.target.closest('#bgmPp,#bgmMP,#bgm .bgm-pl,#bgmNx,#bgmPv,#bgmYT'))return;played=true;P.playVideo()}
  evs.forEach(t=>addEventListener(t,kick,{capture:true,passive:true}));
+ window.bgmStart=()=>{if(!window.bgmHold)return;window.bgmHold=false;if(!ready){pend=true;return}kick(null)};
  function onReady(){ready=true;P.setVolume(Math.round(vol*100));dur=P.getDuration()||0;prog();ui();
+   if(window.bgmHold)return;
   if(pend){played=true;P.playVideo();return}
   P.playVideo();setTimeout(()=>{if(played&&!muted)return;if(isOn()){played=true;off();mm();return}
    muted=true;P.mute();P.playVideo();ask.hidden=false;setTimeout(()=>{if(isOn())played=true;mm()},1200)},1500)}
