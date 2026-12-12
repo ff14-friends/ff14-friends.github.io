@@ -747,48 +747,6 @@ fieldset.ft-off{display:none}
 .card.nca-1 :is(.nm h1,.md-nm h1,.cx-stack>b:not(.ol)){text-shadow:-.028em 0 0 rgba(255,40,90,.72),.028em 0 0 rgba(0,215,255,.72),0 0 14px var(--pa)!important}
 .card.nca-2 :is(.nm h1,.md-nm h1,.cx-stack>b:not(.ol)){text-shadow:-.06em 0 0 rgba(255,40,90,.78),.06em 0 0 rgba(0,215,255,.78),0 0 14px var(--pa)!important}
 .card.cy.nca-1 .cx-stack>b:not(.ol),.card.cy.nca-2 .cx-stack>b:not(.ol){--pa:transparent}
-/* ===== 퀘스트 팝업 ===== */
-.qw{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(4,4,6,.72);overflow:auto}
-.qw[hidden]{display:none}
-.qw-in{width:min(460px,100%);animation:qwIn .22s ease-out}
-@keyframes qwIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.qw-win{position:relative;padding:34px 30px 24px;background:radial-gradient(ellipse at 50% 30%,#f6f1e6,#e9decb 70%,#ddcfb6);color:#3a2f25;font-family:'Noto Sans KR',sans-serif;
- border:3px solid #b8904f;box-shadow:inset 0 0 0 2px #f3dc9e,inset 0 0 0 4px #7b5a2c,inset 0 0 28px rgba(120,90,40,.25),0 0 0 2px #4a3519,0 0 0 4px #c9a15c,0 0 0 5px #3a2a14,0 24px 60px rgba(0,0,0,.6);border-radius:6px}
-.qw-c{position:absolute;width:64px;height:64px;background:var(--qc);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(60,40,10,.6))}
-.qw-c.c1{left:-6px;top:-6px}.qw-c.c2{right:-6px;top:-6px;transform:scaleX(-1)}.qw-c.c3{left:-6px;bottom:-6px;transform:scaleY(-1)}.qw-c.c4{right:-6px;bottom:-6px;transform:rotate(180deg)}
-.qw-badge{position:absolute;left:50%;top:-34px;width:58px;height:64px;transform:translateX(-50%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.qw-hd{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 44px 12px;border-bottom:1px solid rgba(120,95,60,.45);box-shadow:0 1px 0 rgba(255,255,255,.7)}
-.qw-lv{position:absolute;left:-6px;top:-4px;width:44px;height:44px;border-radius:50%;background:#2a2622;color:#f3ecdc;display:grid;place-items:center;font:700 15px/1 'Noto Sans KR',sans-serif;box-shadow:0 0 0 2px #c9a15c,0 2px 4px rgba(0,0,0,.4)}
-.qw-lv small{display:block;font-size:9px;margin-bottom:-6px;opacity:.85}
-.qw-hd h3{margin:0;font:700 19px/1.35 'Noto Serif KR',serif;text-align:center;color:#2b241c;word-break:keep-all}
-.qw-img{position:relative;margin:16px 0 14px;height:130px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 22px;color:#eef0f3;background:radial-gradient(ellipse at 80% 40%,rgba(200,170,110,.35),transparent 55%),linear-gradient(120deg,#1d2433,#3a3350 55%,#5a3f52);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 1px 3px rgba(0,0,0,.35)}
-.qw-img .k{font:400 11px 'Cardo','Noto Serif KR',serif;letter-spacing:.4em;opacity:.8}
-.qw-img b{font:400 24px/1.15 'Cardo','Noto Serif KR',serif;letter-spacing:.06em;margin:6px 0;max-width:68%}
-.qw-img .s{font:500 12px 'Noto Sans KR',sans-serif;letter-spacing:.06em;opacity:.85}
-.qw-img img{position:absolute;right:14px;top:50%;width:92px;transform:translateY(-50%);filter:drop-shadow(0 0 12px rgba(255,240,200,.35))}
-.qw-sec{margin-top:12px}
-.qw-h{margin:0 0 6px;display:flex;align-items:center;gap:7px;font:800 15px 'Noto Sans KR',sans-serif;color:#4a3d2f;text-shadow:0 1px 0 #fff}
-.qw-h i{width:20px;height:20px;border-radius:50%;background:#2f2a25;color:#f1e6cf;display:grid;place-items:center;font:700 10px/1 'Noto Sans KR',sans-serif;font-style:normal;box-shadow:0 0 0 1px #a88a5a}
-.qw-rw{margin:0 6px;padding:11px 16px;border-radius:4px;background:linear-gradient(180deg,#9a9a9a,#7c7c7c);color:#fff;font:700 14px 'Noto Sans KR',sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.25)}
-.qw-tx{margin:0 6px;font:600 14px/1.65 'Noto Sans KR',sans-serif;color:#3a2f25;word-break:keep-all}
-.qw-tx small{font-weight:500;font-size:12.5px;color:#7a6a55}
-.qw-act{display:flex;justify-content:center;margin-top:18px}
-.qw-ok{display:inline-grid;place-items:center;min-width:170px;min-height:42px;padding:6px 24px;border-radius:999px;color:#f4efe4;text-decoration:none;font:700 15px 'Noto Sans KR',sans-serif;letter-spacing:.1em;background:linear-gradient(180deg,#5a5651,#2b2825 55%,#1d1b19);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px #000,0 0 0 3px #8b7650,0 4px 10px rgba(0,0,0,.5)}
-.qw-ok:hover{background:linear-gradient(180deg,#6a655f,#36322e 55%,#24211f)}
-.qw-ok:focus-visible{outline:2px solid #f3dc9e;outline-offset:4px}
-@media(max-width:480px){.qw-win{padding:32px 18px 20px}.qw-hd h3{font-size:16px}.qw-img b{font-size:18px}.qw-img img{width:70px}}
-@media(prefers-reduced-motion:reduce){.qw-in{animation:none}}
-/* 화환 배너 */
-.fw{position:fixed;right:14px;z-index:55;width:152px;padding:12px 10px;border-radius:4px;text-align:center;color:#eef1f6;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),rgba(14,15,18,.6);border:1px solid var(--gl2);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 0 0 3px rgba(10,11,12,.6),inset 0 0 0 4px var(--gl),0 18px 40px -14px rgba(0,0,0,.8)}
-.fw img{display:block;width:56px;margin:0 auto 6px;filter:drop-shadow(0 0 8px rgba(230,235,245,.35))}
-.fw h4{margin:0;font:700 14px/1.4 'Noto Serif KR',serif;color:#f2f3f5;word-break:keep-all}
-.fw a{display:block;margin-top:10px;padding:7px 0;border-radius:2px;background:linear-gradient(180deg,#f4f5f7,#aeb3ba);color:#0c0d0f;text-decoration:none;font:700 12px 'Noto Sans KR',sans-serif;letter-spacing:.04em}
-.fw a:focus-visible{outline:2px solid var(--gg2);outline-offset:3px}
-@media(max-width:900px){.rcol>.fw{order:3}.fw{position:static;width:auto;margin-top:8px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;padding:14px 18px}.fw img{margin:0}.fw a{margin:0;padding:8px 14px}}
-@media(min-width:901px){.rcol{z-index:6}}
-@media(min-width:901px) and (max-width:1859px){.fw{width:118px;padding:10px 8px}.fw img{width:40px}.fw h4{font-size:12px}.fw a{font-size:11px;padding:6px 0}}
-.qw-skip{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:12px;font:500 13px 'Noto Sans KR',sans-serif;color:#d8d2c4;cursor:pointer;user-select:none}
-.qw-skip input{width:16px;height:16px;accent-color:#c9a15c;margin:0}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -825,7 +783,6 @@ fieldset.ft-off{display:none}
   <div id="saveOv" hidden><div><p>이미지를 길게 눌러 저장해 주세요.</p><img id="saveImg" alt="저장할 이미지"><button type="button" id="saveX">닫기</button></div></div>
  </div>
 
-<aside class="fw" id="fw" aria-label="화환 모금 홍보"><img src="assets/quest_silver.png" alt=""><h4>2027 팬페스티벌<br>축하 화환 모금</h4><a href="https://ff14flower.github.io/" target="_blank" rel="noopener">참여하러 가기 ›</a></aside>
 <aside class="dn" id="dn" aria-label="후원"><button type="button" class="dn-t" id="dnT" aria-expanded="false" aria-controls="dnQ"><span class="dn-k">.   ⪩ ⪨
 ૮ • ﻌ •  ྀིა  )࿔</span><span class="dn-m">개발자에게
 커피사주기</span></button><div class="dn-q" id="dnQ"><img id="dnImg" src="assets/donate_qr_pp.png" alt="PayPal 후원 QR" width="360" height="360" draggable="false"><small>PayPal로 스캔</small></div></aside>
@@ -960,46 +917,6 @@ fieldset.ft-off{display:none}
  
 </section></div>
 
-<div class="qw" id="qw" hidden role="dialog" aria-modal="true" aria-labelledby="qwT"><div class="qw-in">
- <div class="qw-win">
-  <i class="qw-c c1"></i><i class="qw-c c2"></i><i class="qw-c c3"></i><i class="qw-c c4"></i>
-  <svg class="qw-badge" viewBox="0 0 10.6 11.6" aria-hidden="true"><defs><linearGradient id="qgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".5" stop-color="#c9a15c"/><stop offset="1" stop-color="#8a6430"/></linearGradient><radialGradient id="qdisc" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#6b7a96"/><stop offset="1" stop-color="#2c3548"/></radialGradient></defs><path d="M 8.51 0.49 C 8.38 0.64 8.245 0.775 8.21 0.79 C 8.17 0.805 8.04 0.78 7.92 0.735 
-                        L 7.7 0.65 L 7.5 0.83 C 7.235 1.07 7.04 1.11 6.81 0.975 C 6.545 0.815 6.605 0.78 6.04 1.41 
-                        C 5.675 1.82 5.54 1.875 5.19 1.745 C 4.715 1.57 4.66 1.595 4.52 2.08 C 4.425 2.41 4.22 2.67 3.965 2.79 
-                        C 3.825 2.86 3.755 2.865 3.59 2.82 C 3.33 2.75 3.28 2.59 3.435 2.32 C 3.58 2.06 3.57 2.005 3.34 1.85 
-                        C 3.23 1.78 3.105 1.665 3.06 1.595 C 3.015 1.525 2.95 1.47 2.91 1.47 C 2.87 1.47 2.76 1.635 2.66 1.83 
-                        C 2.405 2.34 2.275 2.47 2.005 2.47 C 1.72 2.47 1.725 2.545 2.035 2.89 C 2.32 3.205 2.4 3.46 2.28 3.665 
-                        C 2.21 3.795 2.185 3.8 1.925 3.74 C 1.8 3.71 1.755 3.735 1.555 3.965 C 1.295 4.265 1.19 4.28 0.865 4.09 
-                        C 0.74 4.02 0.62 3.975 0.59 3.995 C 0.565 4.01 0.54 4.145 0.54 4.29 C 0.54 4.585 0.62 4.7 0.795 4.655 
-                        C 0.915 4.62 1.09 4.775 1.09 4.915 C 1.09 5.065 0.85 5.32 0.71 5.32 C 0.53 5.32 0.555 5.475 0.78 5.735 
-                        C 1.335 6.375 1.11 7.45 0.4 7.565 C 0.1 7.615 0.095 7.71 0.385 8.105 C 0.55 8.335 0.695 8.48 0.8 8.52 
-                        C 1.05 8.62 1.335 8.915 1.37 9.11 C 1.415 9.345 1.31 9.675 1.15 9.805 C 0.95 9.975 1.06 10.04 1.55 10.05 
-                        C 1.78 10.055 2.055 10.085 2.165 10.12 C 2.585 10.245 3.07 10.7 3.135 11.035 C 3.18 11.245 3.315 11.265 3.565 11.09 
-                        C 3.685 11.01 3.855 10.945 3.99 10.935 C 4.185 10.915 4.235 10.93 4.39 11.065 C 4.7 11.35 4.91 11.32 5.09 10.97 
-                        C 5.22 10.72 5.365 10.62 5.615 10.62 C 5.84 10.62 5.95 10.685 6.3 11.005 C 6.48 11.17 6.575 11.22 6.705 11.22 
-                        C 6.895 11.22 7.04 11.095 7.04 10.925 C 7.04 10.79 7.44 10.355 7.715 10.195 C 7.825 10.13 8.01 10.06 8.13 10.04 
-                        C 8.245 10.02 8.355 9.985 8.37 9.96 C 8.385 9.935 8.36 9.81 8.31 9.675 C 8.26 9.53 8.24 9.38 8.26 9.305 
-                        C 8.31 9.09 8.575 8.825 8.77 8.79 C 8.87 8.77 8.98 8.705 9.03 8.635 C 9.255 8.315 9.395 8.185 9.87 7.865 
-                        C 10.15 7.68 10.4 7.5 10.415 7.47 C 10.435 7.435 10.405 7.365 10.35 7.305 C 10.295 7.245 10.24 7.15 10.23 7.095 
-                        C 10.2 6.915 10.055 6.955 9.895 7.19 C 9.81 7.315 9.69 7.45 9.63 7.495 C 9.395 7.655 9.08 7.54 8.84 7.21 
-                        C 8.595 6.875 8.635 6.5 8.985 5.93 C 9.065 5.8 9.145 5.635 9.165 5.56 C 9.195 5.45 9.175 5.42 9.06 5.36 
-                        C 8.865 5.265 8.865 5.205 9.045 5.02 L 9.205 4.86 L 9.075 4.755 C 8.835 4.55 8.725 4.185 8.84 3.97 
-                        C 8.865 3.92 9.005 3.805 9.15 3.72 C 9.485 3.515 9.51 3.47 9.38 3.335 C 9.28 3.23 9.28 3.22 9.365 3.045 
-                        C 9.41 2.945 9.435 2.85 9.425 2.835 C 9.355 2.77 9.19 2.895 9.085 3.095 C 9.02 3.22 8.925 3.335 8.875 3.35 
-                        C 8.83 3.365 8.695 3.33 8.575 3.27 C 8.265 3.115 7.95 3.145 7.84 3.34 C 7.73 3.54 7.615 3.61 7.505 3.54 
-                        C 7.375 3.465 7.24 3.175 7.24 2.98 C 7.24 2.895 7.225 2.82 7.21 2.82 C 7.19 2.82 7.105 2.885 7.01 2.965 
-                        C 6.8 3.155 6.48 3.21 6.225 3.105 C 5.785 2.92 5.77 2.185 6.2 2.1 C 6.265 2.09 6.495 2.045 6.715 2 
-                        C 6.935 1.955 7.325 1.92 7.575 1.92 L 8.035 1.92 L 8.435 1.36 C 8.83 0.81 8.955 0.51 8.87 0.295 
-                        C 8.825 0.17 8.755 0.205 8.51 0.49 Z" style="fill:url(#qgold);stroke:#5b3f1c;stroke-width:0.28"/><circle r="3.2" cx="4.9" cy="6.7" fill="url(#qdisc)" stroke="#e9cf8f" stroke-width=".25"/><path d="M4.9 4.4c.42 0 .62.3.58.72l-.26 2.3c-.03.27-.15.38-.32.38s-.29-.11-.32-.38l-.26-2.3c-.04-.42.16-.72.58-.72z" fill="#fff6dc"/><circle cx="4.9" cy="8.55" r=".42" fill="#fff6dc"/></svg>
-  <div class="qw-hd"><b class="qw-lv"><small>Lv</small>1</b><h3 id="qwT">2027 팬페스티벌 축하 화환 모금</h3></div>
-  <div class="qw-img"><span class="k">FINAL FANTASY XIV</span><b>FAN FESTIVAL 2027 KOREA</b><span class="s">2027.3.13 – 3.14 · KINTEX</span><img src="assets/quest_silver.png" alt=""></div>
-  <div class="qw-sec"><p class="qw-h"><i>◆</i>보상</p><div class="qw-rw">참여 모험가 명단 책자에 이름 수록</div></div>
-  <div class="qw-sec"><p class="qw-h"><i>▤</i>개요</p><p class="qw-tx">FF14 한국 팬페스티벌에서 모험가의 가장 든든한 파트너, 운영진에게 보낼 축하 화환을 모금하고 있다.</p></div>
-  <div class="qw-sec"><p class="qw-h"><i>!</i>할 일</p><p class="qw-tx">화환 모금 사이트에서 참여 폼 작성하기<br><small>1,000원부터 · 2026.12.12 ~ 2027.1.17</small></p></div>
- </div>
- <div class="qw-act"><a class="qw-ok" id="qwOk" href="https://ff14flower.github.io/" target="_blank" rel="noopener">수락</a></div>
- <label class="qw-skip"><input type="checkbox" id="qwSkip"> 오늘은 그만보기</label>
-</div></div>
 <div class="gd" id="gd" hidden role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="gd-hole" id="gdHole"></div>
 <div class="gd-box" id="gdBox"><p class="st" id="gdSt"></p><h3 id="gdT"></h3><div id="gdB"></div>
 <div class="gd-act"><button type="button" class="ghost" id="gdSkip">건너뛰기</button><div class="gd-dots" id="gdDots"></div><button type="button" class="gd-ok" id="gdOk">OK</button></div></div></div>
@@ -1653,16 +1570,7 @@ $$('.rng').forEach(l=>{const r=l.querySelector('input[type=range]');if(!r)return
 {const _sf=syncForm;syncForm=function(){const x=_sf.apply(this,arguments);syncNums();return x}}
 {const _ss=stkSync;stkSync=function(){const x=_ss.apply(this,arguments);syncNums();return x}}
 
-/* ---- 퀘스트 팝업 (가이드보다 먼저) ---- */
-{const qw=$('#qw');const today=new Date().toISOString().slice(0,10);let shown=null;try{shown=localStorage.getItem('ff14-quest')}catch(e){}
- {const[u]=OI.corner,im=new Image();im.onload=()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0,n,n);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#f6e2a8');g.addColorStop(.5,'#c9a15c');g.addColorStop(1,'#7b5a2c');x.fillStyle=g;x.fillRect(0,0,n,n);qw.style.setProperty('--qc',`url(${c.toDataURL()}) center/100% 100% no-repeat`)};im.src=u}
- let accepted=false;const close=()=>{if(qw.hidden)return;qw.hidden=true;if($('#qwSkip').checked)try{localStorage.setItem('ff14-quest',today)}catch(e){}else try{localStorage.removeItem('ff14-quest')}catch(e){}if(!accepted)setTimeout(()=>window.bgmStart&&window.bgmStart(),0);window.guideIfNew&&window.guideIfNew()};
- const qSnd=new Audio('assets/quest_accept.mp3');qSnd.preload='auto';const bgmGo=()=>window.bgmStart&&window.bgmStart();
- $('#qwOk').addEventListener('click',()=>{accepted=true;let done=false;const go=()=>{if(done)return;done=true;bgmGo()};try{qSnd.currentTime=0;qSnd.onended=go;qSnd.play().catch(go);setTimeout(go,6000)}catch(e){go()}setTimeout(close,50)});
- qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});
- addEventListener('keydown',e=>{if(!qw.hidden&&e.key==='Escape')close()});
- if(shown!==today){setTimeout(()=>{qw.hidden=false;$('#qwOk').focus({preventScroll:true})},500)}else setTimeout(()=>window.guideIfNew&&window.guideIfNew(),0)}
-{const fw=$('#fw'),dn=$('#dn');const pl=()=>{if(matchMedia('(max-width:900px)').matches){fw.style.top='';return}const r=dn.getBoundingClientRect();fw.style.top=Math.max(10,r.top-fw.offsetHeight-12)+'px'};try{new ResizeObserver(pl).observe(dn)}catch(e){}addEventListener('resize',pl);dn.addEventListener('transitionend',pl);setTimeout(pl,50)}
+setTimeout(()=>window.guideIfNew&&window.guideIfNew(),0);
 restoreText();
 syncForm();fit();stkSync();render();restoreImgs();
 document.fonts&&document.fonts.ready.then(render);
@@ -1734,7 +1642,7 @@ document.getElementById('saveX').onclick=()=>document.getElementById('saveOv').h
 (()=>{const $=s=>document.querySelector(s),VID='wRmXuN53ggw',T=[{"n": "A Scion’s Journey", "s": 0}, {"n": "The Light’s Burden, Old Sharlayan Theme", "s": 149}, {"n": "Baldesion Annex", "s": 405}, {"n": "Radz-at-Han", "s": 519}, {"n": "Labyrinthos Night Theme", "s": 719}, {"n": "Heartbloom", "s": 913}, {"n": "Garlemald Anthem", "s": 1042}, {"n": "Garlemald Night Theme", "s": 1148}, {"n": "Mare Lamentorum", "s": 1349}, {"n": "Loporrits Bestways Burrow", "s": 1509}, {"n": "Elpis Day Theme", "s": 1600}, {"n": "Elpis Night Theme", "s": 1769}, {"n": "Hopeful Dynamis", "s": 1988}, {"n": "Song of Oblivion", "s": 2117}, {"n": "Ultima Thule, Close in the Distance", "s": 2227}, {"n": "At World’s End", "s": 2430}, {"n": "Coming Home", "s": 2590}],box=$('#bgm'),mini=$('#bgmMini'),W=$('#bgmW'),IC={pl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>',pa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>'};
  const f=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
  let P=null,ready=false,cur=Math.floor(Math.random()*T.length),sh=true,lp=true,played=false,seen=true,state=-1,jump=0,vol=.3,dur=0;
- window.bgmHold=(()=>{try{return localStorage.getItem('ff14-quest')!==new Date().toISOString().slice(0,10)}catch(e){return false}})();
+ window.bgmHold=false;
  try{const v=parseFloat(localStorage.getItem('ff14-bgm-v2'));if(v>=0&&v<=1)vol=v}catch(e){}$('#bgmV').value=vol;
  const isOn=()=>state===1||state===3;
  const endOf=i=>i+1<T.length?T[i+1].s:(dur||T[i].s+180);
