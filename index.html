@@ -787,6 +787,8 @@ fieldset.ft-off{display:none}
 @media(max-width:900px){.rcol>.fw{order:3}.fw{position:static;width:auto;margin-top:8px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;text-align:left;padding:14px 18px}.fw img{margin:0}.fw a{margin:0;padding:8px 14px}}
 @media(min-width:901px){.rcol{z-index:6}}
 @media(min-width:901px) and (max-width:1859px){.fw{width:118px;padding:10px 8px}.fw img{width:40px}.fw h4{font-size:12px}.fw a{font-size:11px;padding:6px 0}}
+.qw-skip{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:12px;font:500 13px 'Noto Sans KR',sans-serif;color:#d8d2c4;cursor:pointer;user-select:none}
+.qw-skip input{width:16px;height:16px;accent-color:#c9a15c;margin:0}
 .savebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px}
 #saveB{font:700 14px inherit;padding:12px 22px;border-radius:10px;border:0;background:#f2f2f4;color:#0b0c10;cursor:pointer}
 #saveB:disabled{opacity:.5;cursor:wait}
@@ -996,6 +998,7 @@ fieldset.ft-off{display:none}
   <div class="qw-sec"><p class="qw-h"><i>!</i>할 일</p><p class="qw-tx">화환 모금 사이트에서 참여 폼 작성하기<br><small>1,000원부터 · 2026.12.12 ~ 2027.1.17</small></p></div>
  </div>
  <div class="qw-act"><a class="qw-ok" id="qwOk" href="https://ff14flower.github.io/" target="_blank" rel="noopener">수락</a></div>
+ <label class="qw-skip"><input type="checkbox" id="qwSkip"> 오늘은 그만보기</label>
 </div></div>
 <div class="gd" id="gd" hidden role="dialog" aria-modal="true" aria-labelledby="gdT"><div class="gd-hole" id="gdHole"></div>
 <div class="gd-box" id="gdBox"><p class="st" id="gdSt"></p><h3 id="gdT"></h3><div id="gdB"></div>
@@ -1653,7 +1656,7 @@ $$('.rng').forEach(l=>{const r=l.querySelector('input[type=range]');if(!r)return
 /* ---- 퀘스트 팝업 (가이드보다 먼저) ---- */
 {const qw=$('#qw');const today=new Date().toISOString().slice(0,10);let shown=null;try{shown=localStorage.getItem('ff14-quest')}catch(e){}
  {const[u]=OI.corner,im=new Image();im.onload=()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0,n,n);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#f6e2a8');g.addColorStop(.5,'#c9a15c');g.addColorStop(1,'#7b5a2c');x.fillStyle=g;x.fillRect(0,0,n,n);qw.style.setProperty('--qc',`url(${c.toDataURL()}) center/100% 100% no-repeat`)};im.src=u}
- let accepted=false;const close=()=>{if(qw.hidden)return;qw.hidden=true;if(!accepted)setTimeout(()=>window.bgmStart&&window.bgmStart(),0);try{localStorage.setItem('ff14-quest',today)}catch(e){}window.guideIfNew&&window.guideIfNew()};
+ let accepted=false;const close=()=>{if(qw.hidden)return;qw.hidden=true;if($('#qwSkip').checked)try{localStorage.setItem('ff14-quest',today)}catch(e){}else try{localStorage.removeItem('ff14-quest')}catch(e){}if(!accepted)setTimeout(()=>window.bgmStart&&window.bgmStart(),0);window.guideIfNew&&window.guideIfNew()};
  const qSnd=new Audio('assets/quest_accept.mp3');qSnd.preload='auto';const bgmGo=()=>window.bgmStart&&window.bgmStart();
  $('#qwOk').addEventListener('click',()=>{accepted=true;let done=false;const go=()=>{if(done)return;done=true;bgmGo()};try{qSnd.currentTime=0;qSnd.onended=go;qSnd.play().catch(go);setTimeout(go,6000)}catch(e){go()}setTimeout(close,50)});
  qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});
