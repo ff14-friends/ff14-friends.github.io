@@ -1654,7 +1654,8 @@ $$('.rng').forEach(l=>{const r=l.querySelector('input[type=range]');if(!r)return
 {const qw=$('#qw');const today=new Date().toISOString().slice(0,10);let shown=null;try{shown=localStorage.getItem('ff14-quest')}catch(e){}
  {const[u]=OI.corner,im=new Image();im.onload=()=>{const n=128,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0,n,n);x.globalCompositeOperation='source-in';const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#f6e2a8');g.addColorStop(.5,'#c9a15c');g.addColorStop(1,'#7b5a2c');x.fillStyle=g;x.fillRect(0,0,n,n);qw.style.setProperty('--qc',`url(${c.toDataURL()}) center/100% 100% no-repeat`)};im.src=u}
  const close=()=>{if(qw.hidden)return;qw.hidden=true;try{localStorage.setItem('ff14-quest',today)}catch(e){}window.guideIfNew&&window.guideIfNew()};
- $('#qwOk').addEventListener('click',()=>setTimeout(close,50));
+ const qSnd=new Audio('assets/quest_accept.mp3');qSnd.preload='auto';
+ $('#qwOk').addEventListener('click',()=>{try{qSnd.currentTime=0;qSnd.play().catch(()=>{})}catch(e){}setTimeout(close,50)});
  qw.addEventListener('click',e=>{if(e.target===qw||e.target.classList.contains('qw-in'))close()});
  addEventListener('keydown',e=>{if(!qw.hidden&&e.key==='Escape')close()});
  if(shown!==today){setTimeout(()=>{qw.hidden=false;$('#qwOk').focus({preventScroll:true})},500)}else setTimeout(()=>window.guideIfNew&&window.guideIfNew(),0)}
